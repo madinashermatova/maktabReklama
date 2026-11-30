@@ -54,15 +54,15 @@ export const SCENES: readonly SceneDef[] = [
   { id: "s03_cctv", name: "CCTV", from: 510, durationInFrames: 150, source: "blender", blendFrom: 450 },
   { id: "s04_english", name: "English class", from: 660, durationInFrames: 240, source: "blender" }, // 7 → 8 s (2026-11-28)
   { id: "s05_russian", name: "Russian class", from: 900, durationInFrames: 210, source: "blender" }, // 5 → 7 s (2026-11-30, user brief: film 77 s)
-  { id: "s06_football", name: "Football field", from: 1110, durationInFrames: 210, source: "blender" }, // 8 → 7 s (2026-11-27); scenes 6–11 +60 (2026-11-30)
-  { id: "s07_it", name: "IT class", from: 1320, durationInFrames: 240, source: "blender" },
-  { id: "s08_cafeteria", name: "Cafeteria — plov", from: 1560, durationInFrames: 240, source: "blender" },
-  { id: "s09_dormitory", name: "Dormitory", from: 1800, durationInFrames: 210, source: "blender" },
-  { id: "s10_rewind", name: "Rewind", from: 2010, durationInFrames: 120, source: "remotion" }, // 5 → 4 s (2026-11-28, 1 s to scene 4)
-  { id: "s11_brand", name: "Brand reveal", from: 2130, durationInFrames: 180, source: "blender" },
+  { id: "s06_football", name: "Football field", from: 1110, durationInFrames: 240, source: "blender" }, // 7 → 8 s (user revision 2026-11-30: film 78 s); scenes 7–11 +30
+  { id: "s07_it", name: "IT class", from: 1350, durationInFrames: 240, source: "blender" },
+  { id: "s08_cafeteria", name: "Cafeteria — plov", from: 1590, durationInFrames: 240, source: "blender" },
+  { id: "s09_dormitory", name: "Dormitory", from: 1830, durationInFrames: 210, source: "blender" },
+  { id: "s10_rewind", name: "Rewind", from: 2040, durationInFrames: 120, source: "remotion" }, // 5 → 4 s (2026-11-28, 1 s to scene 4)
+  { id: "s11_brand", name: "Brand reveal", from: 2160, durationInFrames: 180, source: "blender" },
 ];
 
-export const TOTAL_FRAMES = 2310; // 77 s × 30 fps (scene 5 → 7 s, user 2026-11-30; brief allows 65–80 s)
+export const TOTAL_FRAMES = 2340; // 78 s × 30 fps (scene 6 → 8 s, user revision 2026-11-30; brief allows 65–80 s)
 
 // --------------------------------------------------------------------------- scene 1 beats
 

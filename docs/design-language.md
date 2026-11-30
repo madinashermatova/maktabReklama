@@ -76,7 +76,7 @@ Neutral design choices — **not** real details of the school (none provided yet
 | `day_interior` | classrooms, entrance, cafeteria by day | sun 5300 K through the windows (32°), HDRI view outside, ceiling lights on at classroom level (4000 K), neutral warm ambient |
 | `warm_interior` | dormitory evening, warm moments | 3000 K downlights and LED slots; neutral ambient so the ceiling stays white; sunset HDRI outside |
 | `tech_dark` | IT class, CCTV room | neutral dark room, dim neutral 4300 K downlights keep wood and walls readable; blue only from LED accent channels and screens, violet only from the LED slots |
-| `outdoor_day` | stadium, building exterior | sun 5600 K (52° default; per shot via `C.set_sun_direction`, then `C.sync_sky_to_sun`), procedural physical sky (no HDRI), interior fixtures off; exterior shots use the AgX "Medium High Contrast" look |
+| `outdoor_day` | stadium, building exterior | sun 5600 K (52° default; per shot via `C.set_sun_direction`, then `C.sync_sky_to_sun`), procedural physical sky (no HDRI), interior fixtures off; exterior shots use the AgX "Medium High Contrast" look. **Scene 6 (user brief 2026-11-30):** Poly Haven noon pure-sky HDRI for the visible sky, sun clamped out of the ambient, sun lamp 5600 K at 62° |
 
 ## Kit v2 review notes — apply in every scene (user approval, 2026-11-26)
 

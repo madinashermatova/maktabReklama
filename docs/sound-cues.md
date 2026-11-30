@@ -101,3 +101,27 @@ Frames from the build (`renders/_s05/events.json`, written by `blender/scripts/s
 | s05_book_stack | 1040 | a stack of books lands on the teacher's desk | dense paper/cloth thump |
 | s05_tilt | 1087 → 1099 | the camera tilts up slightly | quiet held breath; room tone only |
 | s05_flip_whoosh | 1101 → 1118 (cut 1109 / 1110) | the very fast 360° pitch turn into scene 6 | one big whoosh peaking at the cut, spanning both scenes |
+
+## Scene 6 — Covered football pitch (1110–1349)
+
+Frames from the build (`renders/_s06/events.json`, written by `blender/scripts/scene_06_football.py`). No voices. Under a roof: a little more air/reverb than outdoors. Impacts heavy and metallic (steel goals on turf over soil). No dust → no dust "puffs" in the sound either.
+
+| Id | Frame(s) | Event (picture) | Sound |
+|---|---|---|---|
+| s05_flip_whoosh (tail) | 1110 → 1118 | the turn ends level and low on the bare ground | tail of the scene-5 whoosh (one continuous SFX across the cut) |
+| s06_ambience | 1110 → 1349 | covered pitch at midday | open-air room tone under a polycarbonate roof, light wind, distant birds |
+| s06_roll_push | 1120 → 1123 | the roll rocks back, then gets going | heavy rubber-backed roll creak, low weighted thump |
+| s06_roll_rumble | 1123 → 1172 (passes under the lens 1161, decelerates from 1154) | the roll rushes toward the camera and passes under it | low rolling rumble growing toward the listener, a close "whoom" + turf slap as it passes under (1161), then receding behind |
+| s06_roll_flop | 1180 | the last metre flops flat behind the camera, small ripple | soft broad slap of turf, gentle |
+| s06_goal_B_impact | 1185 | goal B lands behind the camera (off-screen) | heavy metallic thud + deep ground boom from behind, short metal rattle 1186–1197 |
+| s06_goal_B_tear | 1185 | turf tears under goal B | short tearing rip (off-screen, muffled) |
+| s06_goal_A_release | 1178 | goal A lets go of the roof beam | metallic release clank high up, then falling air |
+| s06_goal_A_impact | 1211 | goal A hits the turf | heavy metallic thud + ground boom (the biggest hit of the scene) |
+| s06_goal_A_tear | 1211 → 1214 | turf tears at the four feet, flaps curl up, soil clumps land | tearing turf rip + small soil patters |
+| s06_goal_A_rattle | 1212 → 1223 | the frame hops and rattles, then settles | metal frame rattle/ring-out, decaying |
+| s06_goal_A_net | 1212 → 1227 | the net whips | nylon net swish/snap |
+| s06_ball_impact | 1260 | the ball hits the turf, small tear with soil | deep ball thump with a tearing crunch |
+| s06_ball_bounces | 1285, 1297, 1301 | smaller bounces | ball bounces on turf, each softer |
+| s06_ball_roll | 1301 → 1319 | rolls to a stop | soft rolling patter on turf, fading |
+| s06_vortex | 1298 → 1349 | the goal mouth becomes a swirling black hole | deep swirling whoosh, low sub, rising |
+| s06_dive | 1314 → 1349 | the camera lifts, rolls right → left and dives into the vortex | accelerating rolling whoosh, cut to near-silence in the darkness (1345–1349), continuing into scene 7 |

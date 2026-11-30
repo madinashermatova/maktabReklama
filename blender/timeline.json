@@ -1,7 +1,7 @@
 {
   "_comment": "GENERATED from src/timeline.ts by scripts/export-timeline.mjs — do not edit by hand.",
   "fps": 30,
-  "totalFrames": 2310,
+  "totalFrames": 2340,
   "baseWidth": 1920,
   "baseHeight": 1080,
   "previewPercentage": 50,
@@ -72,72 +72,72 @@
       "id": "s06_football",
       "name": "Football field",
       "from": 1110,
-      "end": 1319,
-      "durationInFrames": 210,
+      "end": 1349,
+      "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s06_football",
       "blendFrom": 1110,
-      "blendEnd": 1319
+      "blendEnd": 1349
     },
     {
       "index": 7,
       "id": "s07_it",
       "name": "IT class",
-      "from": 1320,
-      "end": 1559,
+      "from": 1350,
+      "end": 1589,
       "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s07_it",
-      "blendFrom": 1320,
-      "blendEnd": 1559
+      "blendFrom": 1350,
+      "blendEnd": 1589
     },
     {
       "index": 8,
       "id": "s08_cafeteria",
       "name": "Cafeteria — plov",
-      "from": 1560,
-      "end": 1799,
+      "from": 1590,
+      "end": 1829,
       "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s08_cafeteria",
-      "blendFrom": 1560,
-      "blendEnd": 1799
+      "blendFrom": 1590,
+      "blendEnd": 1829
     },
     {
       "index": 9,
       "id": "s09_dormitory",
       "name": "Dormitory",
-      "from": 1800,
-      "end": 2009,
+      "from": 1830,
+      "end": 2039,
       "durationInFrames": 210,
       "source": "blender",
       "framesDir": "renders/s09_dormitory",
-      "blendFrom": 1800,
-      "blendEnd": 2009
+      "blendFrom": 1830,
+      "blendEnd": 2039
     },
     {
       "index": 10,
       "id": "s10_rewind",
       "name": "Rewind",
-      "from": 2010,
-      "end": 2129,
+      "from": 2040,
+      "end": 2159,
       "durationInFrames": 120,
       "source": "remotion",
       "framesDir": "renders/s10_rewind",
-      "blendFrom": 2010,
-      "blendEnd": 2129
+      "blendFrom": 2040,
+      "blendEnd": 2159
     },
     {
       "index": 11,
       "id": "s11_brand",
       "name": "Brand reveal",
-      "from": 2130,
-      "end": 2309,
+      "from": 2160,
+      "end": 2339,
       "durationInFrames": 180,
       "source": "blender",
       "framesDir": "renders/s11_brand",
-      "blendFrom": 2130,
-      "blendEnd": 2309
+      "blendFrom": 2160,
+      "blendEnd": 2339
     }
   ],
   "s02": {

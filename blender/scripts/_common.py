@@ -455,7 +455,7 @@ HANDOFF_TYPES = {
     "C": dict(lens=35.0, speed=0.01, direction="VIEW"),  # lens pass 3→4: into the CCTV dome lens (user decision 2026-11-26)
     "B": dict(lens=35.0, speed=0.01, direction="VIEW"),  # book portal 4→5 (common/book_portal.py, user 2026-11-30; was the page wipe of 2026-11-28)
     "V": dict(lens=35.0, speed=0.0, direction="VIEW"),  # vertical flip 5→6 (user brief 2026-11-30): fixed position, 360° pitch turn — common/vertical_flip.py (not key_handoff)
-    "W67": dict(lens=35.0, speed=0.05, direction="VIEW"),  # facade window pass 6→7
+    "X": dict(lens=24.0, speed=0.30, direction="VIEW"),  # black-hole vortex 6→7 (user revision 2026-11-30, replaces the W67 window pass): darkness at the cut
     "H": dict(lens=35.0, speed=0.06, direction="DOWN"),  # haze match 8→9
 }
 
@@ -466,7 +466,7 @@ TRANSITIONS = {
     ("s03_cctv", "s04_english"): "C",  # was F (CCTV feed match); lens pass since 2026-11-26
     ("s04_english", "s05_russian"): "B",  # was S; page wipe 2026-11-28; book portal since 2026-11-30 (user)
     ("s05_russian", "s06_football"): "V",  # was W56 (window/sky); vertical flip since 2026-11-30 (user brief, scene 5)
-    ("s06_football", "s07_it"): "W67",
+    ("s06_football", "s07_it"): "X",  # was W67 (window pass); black-hole vortex since 2026-11-30 (user)
     ("s07_it", "s08_cafeteria"): "S",
     ("s08_cafeteria", "s09_dormitory"): "H",
     ("s09_dormitory", "s10_rewind"): "S",

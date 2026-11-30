@@ -1,6 +1,6 @@
 # Production plan — ZIYO YOG’DUSI commercial
 
-77 s · 30 fps · 2310 frames (0–2309, since 2026-11-30; was 75 s) · EEVEE · preview 960×540 @ ~16 samples · final 1920×1080.
+78 s · 30 fps · 2340 frames (0–2339, since 2026-11-30: scene 6 → 8 s; was 77 s, before that 75 s) · EEVEE · preview 960×540 @ ~16 samples · final 1920×1080.
 Rules: see `CLAUDE.md`. Shot-level detail: `docs/storyboard.md`. Progress: `docs/status.md`.
 
 ## 1. Scene table
@@ -14,14 +14,14 @@ Frame ranges are inclusive. Ranges live in `src/timeline.ts`. **Revised 2026-11-
 | 3 | CCTV | 510 | 659 | 150 | 5.0 | Mixed: Blender security-room set + monitor wall; feeds are low-res re-renders of other scene sets; Remotion adds generic CCTV overlay (REC dot, grid, camera IDs) | Rendering extra feed angles costs time; feeds must not look like real CCTV branding | Feeds use stills from other scenes with slow Remotion pans |
 | 4 | English class | 660 | 899 | 240 | 8.0 | Blender | Room does not read as an English class; flying books clip or look random | Board text + alphabet cards (user exception), flags, pictures of iconic places; per-frame clearance checks; choreographed vortex |
 | 5 | Russian class | 900 | 1109 | 210 | 7.0 | Blender (shares the classroom kit with 4): empty grey room → light sweep, colour flows in → everything falls into place (keyed physically based falls); entry = book portal from scene 4, exit = vertical flip | Looks like a copy of scene 4; falls look weightless or clip | Different palette (burgundy/cream/walnut), lateral track, chalkboard + Cyrillic cards (user exception); per-frame clearance checks |
-| 6 | Football field | 1110 | 1319 | 210 | 7.0 | Blender | Grass density + outdoor lighting on iGPU; long render | GN grass only near camera, textured + displaced ground far away; HDRI sky |
-| 7 | IT class | 1320 | 1559 | 240 | 8.0 | Mixed: Blender room + Remotion-made generic code/UI on screens as textures | Many screens = many textures; generic UI must not resemble real OS | One shared screen sequence, offset per monitor |
-| 8 | Cafeteria — plov | 1560 | 1799 | 240 | 8.0 | Blender | Plov (rice grains, steam) hard to make appetising | Shader-based rice mound with displacement + a few GN grains on top; steam as animated volume, fallback alpha cards |
-| 9 | Dormitory | 1800 | 2009 | 210 | 7.0 | Blender | Cloth blanket sim instability | Shape-key / lattice animated blanket |
-| 10 | Rewind | 2010 | 2129 | 120 | 4.0 | Remotion, reusing rendered frames of scenes 1–9 | Conflicts with "camera always travels down" (see open question Q1) | Simple accelerating montage (no reversed motion) |
-| 11 | Brand reveal | 2130 | 2309 | 180 | 6.0 | Mixed: Blender light/background plate + typographic wordmark `ZIYO YOG’DUSI` composited in Remotion; optional logo slot (`src/brand.ts`, empty for now) | Font without native ’ (U+2019) glyph or without commercial licence | Choose another OFL font that passes the glyph check; never fall back to a substitute glyph |
+| 6 | Football field | 1110 | 1349 | 240 | 8.0 | Blender | Grass density + outdoor lighting on iGPU; long render | GN grass only near camera, textured + displaced ground far away; HDRI sky |
+| 7 | IT class | 1350 | 1589 | 240 | 8.0 | Mixed: Blender room + Remotion-made generic code/UI on screens as textures | Many screens = many textures; generic UI must not resemble real OS | One shared screen sequence, offset per monitor |
+| 8 | Cafeteria — plov | 1590 | 1829 | 240 | 8.0 | Blender | Plov (rice grains, steam) hard to make appetising | Shader-based rice mound with displacement + a few GN grains on top; steam as animated volume, fallback alpha cards |
+| 9 | Dormitory | 1830 | 2039 | 210 | 7.0 | Blender | Cloth blanket sim instability | Shape-key / lattice animated blanket |
+| 10 | Rewind | 2040 | 2159 | 120 | 4.0 | Remotion, reusing rendered frames of scenes 1–9 | Conflicts with "camera always travels down" (see open question Q1) | Simple accelerating montage (no reversed motion) |
+| 11 | Brand reveal | 2160 | 2339 | 180 | 6.0 | Mixed: Blender light/background plate + typographic wordmark `ZIYO YOG’DUSI` composited in Remotion; optional logo slot (`src/brand.ts`, empty for now) | Font without native ’ (U+2019) glyph or without commercial licence | Choose another OFL font that passes the glyph check; never fall back to a substitute glyph |
 
-Total 2310 frames ✔. Blender-rendered frames: scenes 1–9 + 11 ≈ **2190 frames**; scene 10 is pure Remotion.
+Total 2340 frames ✔. Blender-rendered frames: scenes 1–9 + 11 ≈ **2220 frames**; scene 10 is pure Remotion.
 
 ### World layout (vertical film strip)
 
