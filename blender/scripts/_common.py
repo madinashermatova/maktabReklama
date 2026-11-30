@@ -453,7 +453,8 @@ HANDOFF_TYPES = {
     "D": dict(lens=18.0, speed=0.03, direction="VIEW"),  # photo-to-3D dissolve 1→2 (anchor = CAM_S02_START in kit/entrance.blend)
     "F": dict(lens=18.0, speed=0.02, direction="VIEW"),  # CCTV feed match (special lens)
     "C": dict(lens=35.0, speed=0.01, direction="VIEW"),  # lens pass 3→4: into the CCTV dome lens (user decision 2026-11-26)
-    "W56": dict(lens=35.0, speed=0.10, direction="VIEW"),  # window / sky pass 5→6
+    "B": dict(lens=35.0, speed=0.01, direction="VIEW"),  # book portal 4→5 (common/book_portal.py, user 2026-11-30; was the page wipe of 2026-11-28)
+    "V": dict(lens=35.0, speed=0.0, direction="VIEW"),  # vertical flip 5→6 (user brief 2026-11-30): fixed position, 360° pitch turn — common/vertical_flip.py (not key_handoff)
     "W67": dict(lens=35.0, speed=0.05, direction="VIEW"),  # facade window pass 6→7
     "H": dict(lens=35.0, speed=0.06, direction="DOWN"),  # haze match 8→9
 }
@@ -463,8 +464,8 @@ TRANSITIONS = {
     ("s01_website", "s02_turnstile"): "D",
     ("s02_turnstile", "s03_cctv"): "S",
     ("s03_cctv", "s04_english"): "C",  # was F (CCTV feed match); lens pass since 2026-11-26
-    ("s04_english", "s05_russian"): "S",
-    ("s05_russian", "s06_football"): "W56",
+    ("s04_english", "s05_russian"): "B",  # was S; page wipe 2026-11-28; book portal since 2026-11-30 (user)
+    ("s05_russian", "s06_football"): "V",  # was W56 (window/sky); vertical flip since 2026-11-30 (user brief, scene 5)
     ("s06_football", "s07_it"): "W67",
     ("s07_it", "s08_cafeteria"): "S",
     ("s08_cafeteria", "s09_dormitory"): "H",

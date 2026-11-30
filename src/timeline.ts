@@ -52,17 +52,17 @@ export const SCENES: readonly SceneDef[] = [
   { id: "s02_turnstile", name: "Turnstile with Face ID", from: 270, durationInFrames: 240, source: "blender" }, // 8 s (2026-11-27)
   // Moved 450 → 510 on 2026-11-27; its .blend and approved preview are numbered 450–599 (not re-rendered).
   { id: "s03_cctv", name: "CCTV", from: 510, durationInFrames: 150, source: "blender", blendFrom: 450 },
-  { id: "s04_english", name: "English class", from: 660, durationInFrames: 210, source: "blender" },
-  { id: "s05_russian", name: "Russian class", from: 870, durationInFrames: 150, source: "blender" }, // 6 → 5 s (2026-11-27)
-  { id: "s06_football", name: "Football field", from: 1020, durationInFrames: 210, source: "blender" }, // 8 → 7 s (2026-11-27)
-  { id: "s07_it", name: "IT class", from: 1230, durationInFrames: 240, source: "blender" },
-  { id: "s08_cafeteria", name: "Cafeteria — plov", from: 1470, durationInFrames: 240, source: "blender" },
-  { id: "s09_dormitory", name: "Dormitory", from: 1710, durationInFrames: 210, source: "blender" },
-  { id: "s10_rewind", name: "Rewind", from: 1920, durationInFrames: 150, source: "remotion" },
-  { id: "s11_brand", name: "Brand reveal", from: 2070, durationInFrames: 180, source: "blender" },
+  { id: "s04_english", name: "English class", from: 660, durationInFrames: 240, source: "blender" }, // 7 → 8 s (2026-11-28)
+  { id: "s05_russian", name: "Russian class", from: 900, durationInFrames: 210, source: "blender" }, // 5 → 7 s (2026-11-30, user brief: film 77 s)
+  { id: "s06_football", name: "Football field", from: 1110, durationInFrames: 210, source: "blender" }, // 8 → 7 s (2026-11-27); scenes 6–11 +60 (2026-11-30)
+  { id: "s07_it", name: "IT class", from: 1320, durationInFrames: 240, source: "blender" },
+  { id: "s08_cafeteria", name: "Cafeteria — plov", from: 1560, durationInFrames: 240, source: "blender" },
+  { id: "s09_dormitory", name: "Dormitory", from: 1800, durationInFrames: 210, source: "blender" },
+  { id: "s10_rewind", name: "Rewind", from: 2010, durationInFrames: 120, source: "remotion" }, // 5 → 4 s (2026-11-28, 1 s to scene 4)
+  { id: "s11_brand", name: "Brand reveal", from: 2130, durationInFrames: 180, source: "blender" },
 ];
 
-export const TOTAL_FRAMES = 2250; // 75 s × 30 fps
+export const TOTAL_FRAMES = 2310; // 77 s × 30 fps (scene 5 → 7 s, user 2026-11-30; brief allows 65–80 s)
 
 // --------------------------------------------------------------------------- scene 1 beats
 

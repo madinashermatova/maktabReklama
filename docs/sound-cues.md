@@ -54,3 +54,50 @@ Film frames (scene 3 moved 450 → 510 on 2026-11-27; `.blend` / render frame = 
 | s03_lock_on | 627 / 629 / 631 | blue status LEDs pulse brighter: lock-on (L / dome / R) | three soft digital "lock" blips |
 | s03_push_whoosh | 628 → 659 | camera pushes forward-and-down into the dome lens | rising whoosh, muffled as it enters the glass |
 | s03_lens_pass | 656–659 | inside the coated lens (EXIT C) | soft glassy "thunk" / pressure drop into scene 4 |
+
+## Scene 4 — English class (660–899)
+
+Frames from the build (`renders/_s04/events.json`, written by `blender/scripts/scene_04_english.py`; update this table when the choreography changes). Revised 2026-11-28: three beats — calm room (660–744), a breeze (745–779), the book vortex (780–899). Close events are grouped so the mix never machine-guns identical sounds; vary every instance (pitch, size of book). No voices, no classroom chatter.
+
+| Id | Frame(s) | Event (picture) | Sound |
+|---|---|---|---|
+| s04_iris_open | 660 → 677 | the lens-pass darkness opens like an iris onto the sunny classroom | tail of `s03_lens_pass` resolving into a quiet, warm room tone (faint outdoor birds through the glass) |
+| s04_room_calm | 677 → 744 | beat 1: still room, only the camera glides | near-silence: room tone, a distant bird; leave space for the music |
+| s04_window_open | 745 → 761 | a window sash beside the bookcase swings open (small settle at ≈ 758) | handle click at 745, soft hinge swing, gentle bump at ≈ 758 |
+| s04_breeze | 747 → 899 | air flows in: the curtains billow (from 749), dust swirls; the wind keeps building through beat 3 | outdoor air rushing in at 747, a soft "whoosh" of curtain fabric at 749–760, the pennants rustle, then a wind bed that grows steadily to its loudest ≈ 860–882 |
+| s04_desk_sheets | 751, 756, 761, 766, 771 | five loose sheets lift off the teacher's desk one after another and flutter up | light paper lift + flutter per sheet (thin, airy), the first one clear, the rest overlapping |
+| s04_cover_flap | 754, 755, 755, 757, 762 | the covers of the five closed books lift and flap on the desks | light cardboard flutter, very low in the mix (one layer for all five) |
+| s04_riffle_start | 756 – 760 (11 books: 756, 757, 757, 757, 757, 758, 758, 758, 759, 759, 760) · 774 · 804 | pages of the open books on the desks start to riffle by themselves | one page-riffle layer per book entering in quick succession (group: 756–760), becoming the paper-flutter bed; 775 and 805 = the two books that sprang open |
+| s04_cover_open | 760, 790 | two closed books spring open on their desks | soft hardcover "flap" + tiny settle |
+| s04_lift | 780, 785, 790, 792, 798, 802, 806, 810, 814, 818, 822, 826 (hero), 828 | beat 3: the books lift off one by one, already open | small air lift per book (alternate pitch); the first four clear and separate, then folding into the building flutter |
+| s04_vortex | 806 → 885 | the books circle in a building vortex toward the camera; loose pages (from 806) join | swirling wind with a rising pitch, paper flutter thickening; peak density 838–846 |
+| s04_pass | 844 (R) + 844 (L), 847 (R), 849 (over), 853 (R), 861 (R), 866 (R), 869 (L), 871 (R), 873 (L), 881 (R), 885 (L) | each book passes beside the lens | fast pass-by whooshes panned to their side; group the close ones: 844–849 = one double whoosh + one light pass, 866–873 = one rolling triple whoosh |
+| s04_hero_arrive | 869 | the hero book stops in front of the lens (macro) | the wind drops back a little; a close, crisp page riffle (fast flipping) takes the foreground |
+| s04_hero_riffle | 857 → 885 | the hero book's pages riffle fast (last flip starts 885, lands by 893) | close-mic'd paper riffle, steady, slightly brighter than the bed |
+| s04_portal_glow | 872 → 880 | book portal: the pages begin to glow from inside | a low warm shimmer swelling under the riffle; the wind starts to fall away |
+| s04_portal_burst | 880 → 894 | golden light bursts out from between the pages (rays, sparks drifting at the lens) | a bright, airy "bloom" at 880 (no cymbal, no voice), fine sparkling crackle for the sparks, rising |
+| s04_portal_push | 884 → 895 | the camera pushes into the glowing book (ease-in) | rising, accelerating swell (reverse-swell character) peaking at 895 |
+| s04_portal_enter | 895 | the lens passes through the glowing page into the tunnel | soft paper-membrane "whump" + air pressure drop; the classroom ambience cuts out |
+| s04_to_s05_portal | 895 → 913 (across the cut 899 / 900) | the golden portal tunnel: swirling light, page scraps and sparks streaming past the lens | one continuous swirling whoosh with paper flutter passing left/right, Doppler pass-bys for the nearest scraps; one sound file spanning the cut so it cannot jump |
+
+## Scene 5 — Russian class (900–1109)
+
+Frames from the build (`renders/_s05/events.json`, written by `blender/scripts/scene_05_russian.py`). No voices. Thuds must feel heavy and physical (wood on wood floor), varied per object; group close landings.
+
+| Id | Frame(s) | Event (picture) | Sound |
+|---|---|---|---|
+| s05_portal_open | 905 → 913 | the tunnel dissolves from the far end; the empty room appears | the swirl thins and recedes behind the listener; a soft airy release |
+| s05_glow_fade | 913 → 918 | the last sparks fly past, the glow fades | faint sparkle tail fading to silence |
+| s05_empty_room | 918 → 944 | the empty, grey, waiting room | near-silence: very quiet cool room tone, faint outdoor air through the windows |
+| s05_light_sweep | 945 → 990 | a warm light beam sweeps right → left, colour flows in behind it | a slow warm swell travelling right → left in the stereo field |
+| s05_furniture | 966 (sideboard), 972 (teacher's desk), 976–1010 (12 desks), 981–1016 (24 chairs), 1016 (bookcase) | everything falls into place right → left | heavy wooden thuds with a short floor resonance (desks), lighter knocks (chairs), one big low thud (bookcase); grouped per column so it rolls right → left |
+| s05_board | 979 → 993 | the chalkboard slides down onto the wall and locks | low wooden slide, a firm "clack" lock at 993 |
+| s05_chalk | 996 → 1054 (title underline 1034) | chalk writes letter by letter | dry chalk scratches/taps, rhythmic; a longer stroke for the underline |
+| s05_pendants | 1000, 1008, 1016 | pendant lights drop and catch on their cords, sway | soft cord snap + faint glass chime per lamp |
+| s05_alphabet | 1012 (string), 1015 (cards drop) | alphabet string catches, cards drop and swing | taut string twang (soft), card flutter |
+| s05_painting | 1021, 1023 | the painting catches on its nail and swings once | small metal-on-wood knock, gentle frame creak |
+| s05_matryoshka | 1025 → 1034 (5) | matryoshka dolls land and bounce lightly | hollow wooden "tok" sounds, smallest highest |
+| s05_lamp | 1034 (lands), 1046 (clicks on) | the green desk lamp lands, then switches on | brass-base thud; a crisp switch click |
+| s05_book_stack | 1040 | a stack of books lands on the teacher's desk | dense paper/cloth thump |
+| s05_tilt | 1087 → 1099 | the camera tilts up slightly | quiet held breath; room tone only |
+| s05_flip_whoosh | 1101 → 1118 (cut 1109 / 1110) | the very fast 360° pitch turn into scene 6 | one big whoosh peaking at the cut, spanning both scenes |

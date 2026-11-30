@@ -1,6 +1,6 @@
 # Storyboard — ZIYO YOG’DUSI commercial
 
-30 fps · frames are absolute film frames (0–2249). Timeline revised 2026-11-27: scene 2 → 8 s (270–509), scene 3 moved to 510–659 (not re-rendered: its `.blend` and frames keep their 450–599 numbering, `blendFrom` in `src/timeline.ts`; Blender frame = film frame − 60), scene 5 → 5 s, scene 6 → 7 s; total still 75 s. No people, no voice, no subtitles.
+30 fps · frames are absolute film frames (0–2309 since 2026-11-30; `src/timeline.ts` is the only source of ranges). Timeline revised 2026-11-27: scene 2 → 8 s (270–509), scene 3 moved to 510–659 (not re-rendered: its `.blend` and frames keep their 450–599 numbering, `blendFrom` in `src/timeline.ts`; Blender frame = film frame − 60), scene 5 → 5 s, scene 6 → 7 s; total still 75 s. **Revised 2026-11-28 (user):** scene 4 → 8 s (660–899), the second taken from scene 10 (5 → 4 s, 1950–2069); scenes 5–9 shift by +30 frames. **Revised 2026-11-30 (user brief, scene 5):** scene 5 → 7 s (900–1109); scenes 6–11 shift by +60 frames; total 77 s = 2310 frames. No people, no voice, no subtitles.
 One school day, morning (scene 2) to evening (scene 9); every room has its own atmosphere and camera language (`docs/design-language.md` → Room atmospheres, binding). CCTV cameras only in scene 3 (exception: the real camera in the entrance photo / replica).
 Lens values are full-frame equivalent (36 mm sensor). "KF" = key frame.
 Sound cues listed here are copied into `docs/sound-cues.md` once frames are locked; all SFX are made with ElevenLabs `text_to_sound_effects` into `assets/audio/sfx/`. Music: your licensed instrumental track (`assets/audio/music/`), edited to hit the marked accents.
@@ -9,20 +9,20 @@ Sound cues listed here are copied into `docs/sound-cues.md` once frames are lock
 
 ## Transitions
 
-The floor-slab pass is the default; six transition types are used in total. Every transition moves the camera downward (or forward-and-down) and has a matched EXIT/ENTRY definition. Camera paths on both sides of every cut come from one shared module (`blender/scripts/common/camera_handoff.py`).
+The floor-slab pass is the default; seven transition types are used in total. Every transition moves the camera downward (or forward-and-down) and has a matched EXIT/ENTRY definition. Camera paths on both sides of every cut come from one shared module (`blender/scripts/common/camera_handoff.py`).
 
 | Cut | Frame (exit → entry) | Type | Motivation |
 |---|---|---|---|
 | 1 → 2 | 269 → 270 | **D — Photo-to-3D dissolve** (user decision 2026-11-26) | The camera pushes into the real entrance photo on the website; the photo dissolves into the 3D replica seen from the solved photo camera; the camera then moves toward the guard booth and the Face ID turnstile beside it |
 | 2 → 3 | 509 → 510 | **S — Floor-slab pass** (default) | After the turnstile the camera glides into the courtyard toward the glass cafeteria, tilts down and sinks into the paving, on into the slab (matched to scene 3's existing ENTRY) |
 | 3 → 4 | 659 → 660 | **C — Lens pass** (user decision 2026-11-26, replaces F) | The corridor dome camera turns to face us; the camera pushes forward-and-down into its coated lens; inside the lens the frame goes dark, and scene 4 opens from that darkness onto the English class from a high corner — no camera in the classroom, no CCTV look (rule: CCTV only in scene 3) |
-| 4 → 5 | 869 → 870 | **S — Floor-slab pass** | — |
-| 5 → 6 | 1019 → 1020 | **W — Window / sky pass** | Camera passes through the classroom window; the bright sky fills the frame; the cut is on matched sky; descent toward the stadium |
-| 6 → 7 | 1229 → 1230 | **W — Window pass (facade)** | Camera descends along the school's glazed facade beside the field and passes through a window into the IT class |
-| 7 → 8 | 1469 → 1470 | **S — Floor-slab pass** | — |
-| 8 → 9 | 1709 → 1710 | **H — Haze match** | Camera descends into the plov steam; warm white haze fills the frame; it resolves into the glow of the dormitory's frosted ceiling lamp |
-| 9 → 10 | 1919 → 1920 | **S → P — Slab, then film-strip pull-back** (Remotion) | The slab frame shrinks into one cell of the vertical film strip |
-| 10 → 11 | 2069 → 2070 | **L — Point-of-light** | The last strip frame collapses to a point of light that blooms into the wordmark |
+| 4 → 5 | 899 → 900 | **B — Book portal** (user decision 2026-11-30; replaces the page wipe of 2026-11-28, which replaced S) | The breeze becomes a vortex of books; the hero book stops in front of the lens, riffling; golden light bursts out of it, the camera pushes into the book and through its page into a short golden portal tunnel; in scene 5 the tunnel dissolves and the camera emerges into the empty grey Russian classroom. Never a flat white frame |
+| 5 → 6 | 1109 → 1110 | **V — Vertical flip** (user brief 2026-11-30; replaces W) | The filled classroom; the camera stays in place, tilts up slightly, then one very fast 360° pitch turn; the cut sits at the fastest, blurriest instant; scene 6 ends the turn level in the stadium (`common/vertical_flip.py`) |
+| 6 → 7 | 1319 → 1320 | **W — Window pass (facade)** | Camera descends along the school's glazed facade beside the field and passes through a window into the IT class |
+| 7 → 8 | 1559 → 1560 | **S — Floor-slab pass** | — |
+| 8 → 9 | 1799 → 1800 | **H — Haze match** | Camera descends into the plov steam; warm white haze fills the frame; it resolves into the glow of the dormitory's frosted ceiling lamp |
+| 9 → 10 | 2009 → 2010 | **S → P — Slab, then film-strip pull-back** (Remotion) | The slab frame shrinks into one cell of the vertical film strip |
+| 10 → 11 | 2129 → 2130 | **L — Point-of-light** | The last strip frame collapses to a point of light that blooms into the wordmark |
 
 ### S — Floor-slab pass (default)
 Shared slab kit piece `PIECE_slab` in `blender/kit/school_kit.blend` (1.2 m thick: concrete decks, sealed cavity with ribs, cable trays, duct, warm LED strips). The cut sits at the slab midpoint.
@@ -59,17 +59,36 @@ Reference: `assets/reference/entrance_front.jpg` (the real entrance). Hero image
 |---|---|---|
 | Frame content | inside the dome camera's lens: camera 12 mm behind the coated front element, looking down the barrel — near-black, faint green/purple coating ring | the same near-black frame (matched luminance, faint neutral glint); over 660–675 the darkness opens like an iris onto the sunlit English classroom from a high corner — a purely cinematic reveal: no camera object in the room, no CCTV look |
 | Camera | 35 mm, looking along the lens axis (forward and 2.3° down), anchor `EXIT_ANCHOR_C` in `s03_cctv.blend` | 35 mm, high corner of the classroom, same forward-and-down direction |
-| Motion | forward-and-down 0.01 m/frame, constant ±6 frames (`C.HANDOFF_TYPES["C"]`) | same, then the crane down into the room |
-| Light | none inside the lens (EEVEE: only reflections) | dark → English-class daylight 5200 K |
+| Motion | forward-and-down 0.01 m/frame, constant ±6 frames (`C.HANDOFF_TYPES["C"]`) | same, then a slow glide into the room |
+| Light | none inside the lens (EEVEE: only reflections) | dark → English-class morning sun 4700 K |
 | Note | CCTV cameras appear only in scene 3 (user, 2026-11-26) — scene 4 shows none | |
 
-### W — Window / sky pass (5 → 6, 6 → 7)
-- **5 → 6:** EXIT 1019: the camera has passed through the open classroom window; the frame is filled by bright sky (the same HDRI as scene 6, overexposed +1.5 EV at the cut), looking 45° down, 35 mm, moving forward-and-down 0.10 m/frame. ENTRY 1020: the same sky and exposure; exposure eases back to 0 EV over 1020–1040, revealing the stadium below.
-- **6 → 7:** EXIT 1229: the frame is filled by one window pane of the school's glazed facade (reflecting sky and field), 35 mm, looking horizontally, moving forward-and-down 0.05 m/frame. ENTRY 1230: the same pane from the inside (sky reflection matched), the camera continues through it into the IT class.
+### B — Book portal (4 → 5) — user decision 2026-11-30, replaces the page wipe
+The camera enters the hero book and travels through a short golden portal into scene 5. **The screen never turns flat white:** every frame is textured gold (print on the glowing pages, swirl and streaks in the tunnel), highlights held by AgX Medium High Contrast at exposure −0.55 (no pixel at 255 on all three channels in the test stills). Everything visible on both sides of the cut is one shared module, `blender/scripts/common/book_portal.py`, a pure function of r = frame − 900, so both files render the transit identically whatever their rooms look like. Times below: absolute film frames (r in brackets).
+
+| Phase | Frames | What happens | How |
+|---|---|---|---|
+| Riffle | 869–885 | The hero book hovers 0.5 m in front of the lens, open, riffling fast (the last flip starts at 885 (r −15) and lands by 893, before the book comes close) | scene 4 book rig |
+| Glow | 872 (−28) → | The pages begin to glow from inside: warm gold emission on the hero's pages and page blocks (print colour × gold, so the print stays visible); a warm light at the gutter and a spot behind the book light the thin pages through | `BP.glow(r)`: 0 → 0.35 at 880 → 1 at 895; materials `S04_paper_portal`, `S04_page_block_portal`; lights `S04_portal_gutter`, `S04_portal_back` |
+| Burst | 880 (−20) → 894 | Light bursts out from between the pages: 22 volumetric light shafts radiate from the gutter across the pages and past the book's edges, flickering as the pages move; ≈ 110 glowing sparks shed from the pages drift toward the lens; a light local haze; the white bounce fill gives way to the gold light (876–890) | emission volumes `S04_portal_shaft*` (real 3D volumes in book space), `S04_portal_burst*`, `S04_portal_haze` |
+| Push-in | 884 (−16) → 895 | The camera pushes into the glowing book: relative to the lens the book comes in with an ease-in (from rest to ≈ 0.09 m/frame) and slides so the lens meets the middle of the right-hand page; DOF follows it (rack to the page) | `BP.push(r)` on the hero's camera-space hover; the world camera path is unchanged (frames ≤ 871 identical to the approved draft) |
+| Enter | 894 → 895 (−5) | The lens passes through the glowing page (book-space lens position 894: x 0.079, y −0.003 m — mid-page, 9 cm in front; 895: through it); the book is hidden from 895 | checked in the build (`hero_crossing`, `hero_flip_camera`: 0 issues) |
+| Transit | 895 → 913 (−5 … 13) — ≈ 0.6 s, fully enclosed 895–905 | A tunnel of swirling golden light (radius 0.12 m, 4 m long, parented to the camera; twisted arms, fine streaks stretched along the view = speed blur, flowing toward the lens, a bright core at the far end); 34 torn page scraps and ≈ 110 sparks stream from the far end past the lens on the swirl (geometry motion blur, shutter 0.5) | `BP.build()`: `PORTAL_tunnel` (emission-only, keyed `portal_t`, `portal_far`, `portal_emit`), `PORTAL_frag*`, `PORTAL_spark*` — none of it lights, shadows or reflects in either room |
+| **CUT** | **899 → 900** | Inside the tunnel. Scene 5 builds the same portal keyed from 895, so its frame 899 can be rendered and compared with scene 4's 899 | |
+| Emerge | 905 (5) → 913 (13) | The tunnel dissolves from its far end toward the lens along a noisy, glowing edge: the empty grey Russian classroom appears in the centre and opens out to the frame edges | `far_edge(r)` (cubic) |
+| Glow fades | 905 → 918 (18) | The last sparks and scraps fly past; a warm glow light at the lens fades to 0 by 918 | `S05_portal_glow` |
+| Camera | 893–906 | 35 mm, forward 0.01 m/frame along the view (`C.HANDOFF_TYPES["B"]`); invisible inside the tunnel; DOF off 895–904 (`BP.key_look`) | |
+| Look | both files | AgX, view look `BP.LOOK` = "AgX - Medium High Contrast" (a look cannot be keyed), view exposure `BP.EXPOSURE` = −0.55, constant (`key_look` refuses an animated exposure), glare threshold ≥ 3.2, motion-blur shutter 0.5 | |
+
+### V — Vertical flip (5 → 6) — user brief 2026-11-30, replaces W
+The camera stays exactly where it is (no rise, no move). It tilts up slightly once (7°, 12 frames), holds 2 frames, then turns in place through ONE very fast 360° pitch turn about its own horizontal axis (17 frames ≈ 0.57 s, smootherstep speed ramp), centred on the cut 1109 → 1110 — the cut sits at the fastest, blurriest instant (shutter 1.0 on the turn frames, 0.5 elsewhere; ≥ 6 motion-blur steps). Scene 6 finishes the turn and ends level in the stadium. 35 mm both sides. Shared module `blender/scripts/common/vertical_flip.py` (timing, angle, blur).
+
+### W — Window / sky pass (6 → 7)
+- **6 → 7:** EXIT 1319: the frame is filled by one window pane of the school's glazed facade (reflecting sky and field), 35 mm, looking horizontally, moving forward-and-down 0.05 m/frame. ENTRY 1320: the same pane from the inside (sky reflection matched), the camera continues through it into the IT class.
 - **Design:** the Blender-designed building gives the Russian classroom and the IT class exterior windows, with the IT class facing the field (see the kit plan). Fallback: S.
 
 ### H — Haze match (8 → 9)
-| Property | EXIT 1709 | ENTRY 1710 |
+| Property | EXIT 1799 | ENTRY 1800 |
 |---|---|---|
 | Frame content | steam volume fills the frame: uniform warm white haze (target luminance 0.85, 3200 K tint) | the dormitory's frosted ceiling-lamp diffuser glow filling the frame, same luminance and tint |
 | Camera | looking straight down, 35 mm, descending 0.06 m/frame | same |
@@ -150,192 +169,193 @@ Cameras: dome = pendant turret (white ball in a shroud, black face plate, coated
 
 ---
 
-## Scene 4 — English class (660–869, 7.0 s)
+## Scene 4 — English class (660–899, 8.0 s)
 
-**ENTRY:** C at 660 (the dark lens-pass frame opens like an iris onto the room 660–675; no camera in the classroom, no CCTV look).
-**EXIT:** S at 809.
-**Atmosphere** (`docs/design-language.md` → Room atmospheres): bright sunny morning · strong warm sun (≈ 5200 K), airy · warm white + teal · world map, open bookshelves, whiteboard + teacher's desk · camera language: **slow high crane** descending + airy lateral truck · mood: open, creative.
+Concept (user brief 2026-11-28, revised the same day after the first draft: "too plain, does not read as an English class"): a warm, sunny English classroom that is unmistakably an English class; a breeze through a window wakes the books on the desks; they lift off one by one and spiral toward the camera in a building vortex; a hero book stops in front of the lens, pages riffling — golden light bursts out of it and the camera enters it: the book portal B hands over to scene 5 (user decision 2026-11-30, replaces the page wipe). Built by `blender/scripts/scene_04_english.py` → `blender/scenes/s04_english.blend` (choreography and cue frames: `renders/_s04/events.json`, written by the build).
 
-| KF | Frame | In frame | Camera / lens | Light | Motion |
-|---|---|---|---|---|---|
-| 4a | 660 | High corner view of a bright, airy classroom: warm white walls, teal accents, a world map, open bookshelves, whiteboard and teacher's desk at the front, desks in rows | 35 mm (C entry: darkness opens), slow high crane descending from the ceiling corner toward eye level | Bright sunny morning, warm sun 5200 K through the windows, airy bounce | Slow crane down and forward |
-| 4b | 700 | Whiteboard: letters assemble out of small 3D tiles into English words (generic: "Hello", "Learn", "Future") | 35 mm, slow truck along the desks | Daylight + board spot | Tiles fly in on arcs and land with a small settle |
-| 4c | 760 | On a desk, a closed textbook opens on its own, pages turn (page bend) | 85 mm, shallow DOF | Daylight | Pages turn with weight and settle |
-| 4d | 810 | Globe on the shelf rotates; curtain moves softly in a breeze | 50 mm | Daylight, the curtain casts a moving shadow | Globe eases to a stop |
-| 4e | 845–869 | Camera tilts down through the desk aisle to the floor → slab | → 24 mm, S | — | Ease into S |
+**On-screen text (CLAUDE.md exception, user 2026-11-28 — only here):** the whiteboard, handwritten in bold marker (Caveat Bold — a static wght-700 instance of Caveat, SIL OFL, `assets/fonts/caveat/`): `Welcome to English class!` (dark blue, letters 0.285 m) and the word list `Hello — Salom`, `Book — Kitob`, `Friend — Do’st`, `School — Maktab` (0.205 m; English near-black, Uzbek dark red; ’ = U+2019, — = U+2014); alphabet cards `Aa Bb Cc … Zz` (26 large cards 0.29 × 0.30 m, Montserrat Bold 0.175 m, dark inks) in one row across the whole front wall above the board. Spelling is asserted in the build script. No other words in the room: book covers, pages (unreadable dash lines + pictures), map, posters and flags carry no text.
 
-**Sound cues**
-- 660 — CCTV signal tone resolves into room ambience
-- 700–730 — light wooden "tick" per tile landing (≈8 ticks; exact frames from the animation)
-- 760 — book open thump; 772, 784 — page turns
-- 810 — soft globe spin creak
-- 850–869 — downward whoosh
-
----
-
-## Scene 5 — Russian class (870–1019, 5.0 s)
-
-Same classroom kit, different dressing and colour accent (deep blue + warm wood), different camera grammar (lateral moves instead of push-ins).
-
-**ENTRY:** S at 810.
-**EXIT:** W at 1019 (out through the window into the sky).
-**Atmosphere** (`docs/design-language.md` → Room atmospheres): late morning · soft side light (≈ 5000 K) + warm desk lamp (≈ 2900 K) · deep burgundy accents, dark wood · classic literature shelves (unbranded spines, no real titles) · camera language: **low push-in** at desk height, long lenses, shallow DOF · mood: classic, literary.
+**ENTRY:** C at 660 — the lens-pass darkness (camera 35 mm, high back-right corner, forward-and-down 2.3°, 0.01 m/frame 660–666); 660–677 the darkness opens like a soft iris onto the room (a black soft-edged aperture in front of the lens — no camera object in the room, no CCTV look).
+**EXIT:** B at 899 — inside the book-portal tunnel (the lens passed through the hero's glowing page at 895), see Transitions → B.
+**Atmosphere** (`docs/design-language.md` → Room atmospheres): warm sunny morning · low sun 4700 K through three windows with clearly defined volumetric light shafts (thin haze only inside the sunbeams, lit only by the sun, thinned at the glass so the window never turns milky), soft window sky light, a warm bounce from the sunlit floor behind the camera; AgX Medium High Contrast, exposure −0.55, highlights hold (no clipped pixels in the stills) · warm white + **teal** · whiteboard + alphabet cards, flag bunting (triangular pennants with the UK, USA, Canada and Australia flags, hung in three sagging swags across the room under the ceiling), three framed pictures above the map (Big Ben, a London bus, the Statue of Liberty — generic flat illustrations), world map (no text), globe, a red apple on the teacher's desk, a bookcase of colourful books, sheer curtains · outside: a cream three-storey wing with a brown roof edge in the style of the real left building, real trees, out of focus · camera language: **slow glide from the high corner, a gentle pan toward the window side, then a near-hold** while the books spiral in; shallow DOF; macro on the hero book · mood: open, curious, alive.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 5a | 870 | Top-down onto a reading corner and dark-wood desks; burgundy accents | 24 mm → 50 mm | Soft late-morning side light 5000 K, warm desk lamp | Tilt to horizontal while dropping to desk height |
-| 5b | 899 | Cyrillic alphabet chart; letters rotate into place one by one (3D tiles) | 50 mm, low push-in at desk height | Side light | Tiles rotate 180° into place with easing |
-| 5c | 937 | Bookshelf of literature volumes (unbranded spines, no real titles); one book slides out and opens on a lectern | 85 mm, low slow push-in | Warm desk lamp 2900 K accent | Slide with friction, open, settle |
-| 5d | 970 | Desk with notebook by the window; a fountain pen rolls and stops against a ruler | 100 mm macro-ish, shallow DOF | Lamp + strong window light | Rolling with deceleration, contact |
-| 5e | 987–1019 | Rack focus to the window; the window swings open; the camera moves forward-and-down through it until the bright sky fills the frame | 35 mm, exposure ramps +1.5 EV | Daylight blooms | Ease into W speed |
+| 4a | 660–744 | **Beat 1 — calm.** The iris opens; the room from the high corner: whiteboard with the greeting and word list (readable), alphabet cards, bunting, pictures, bookcase, map, globe, apple; books lying on the desks (some open, some closed); sunbeams through the windows | 35 mm, f/2.8, focus 7.6 m (the board); one slow Hermite glide down-and-forward (6.78 / 1.7 / 2.02 m at 760) | Sun patches, light shafts | Only the camera moves (curtains, books, dust still) |
+| 4b | 745–779 | **Beat 2 — the breeze.** A window sash beside the bookcase swings open (745–761, small settle); the sheer curtains billow strongly into the room (full within 10 frames); the pennants swing; five loose sheets lift one after another off the teacher's desk (751, 756, 761, 766, 771), flutter up and later join the vortex; dust motes swirl in the sunbeams; the pages of the open books on the desks riffle visibly (756–760); the covers of the closed books lift and flap; two closed books spring open (760, 790) | gentle pan toward the window side (745–807), focus to 4.4 m | Shafts flicker with the moving haze | Eased sash swing; curtain billow follows the wind |
+| 4c | 780–842 | **Beat 3 — lift-off.** The books lift off one by one (780 … 828, every ≈ 4 frames), already open, pages fluttering: straight up to eye level, then into the vortex | near-hold (creep 0.0025 m/frame), focus 2.6 m | — | Lift eased from rest; spiral joins smoothly (C1 Hermite) |
+| 4d | 806–885 | The vortex builds: books circle the view axis while they fly at the camera, faster and closer, and pass beside the lens (844 … 885, left / right / over); 23 loose pages peel off and join the swirl | motion blur 180° | Paper glows where the sun catches it | The spiral opens up near the lens so books leave at the frame edges (≥ 0.12 m from the lens) |
+| 4e | 826–885 | The **hero book** (burgundy leather, gold-tooled) rises from the far desk, spirals in and stops 0.5 m in front of the lens at 869, upright, pages riffling fast (macro; last flip starts 885) | rack focus to the hero (846–864); creep ramps to 0.01 m/frame at 893 | A bounce fill keeps the pages bright | Arrives with zero relative speed; gentle rock |
+| 4f | 872–894 | **Book portal, part 1:** the pages glow from inside (872); golden light bursts out from between them (880): volumetric shafts radiating from the gutter past the book's edges, glowing sparks drifting toward the lens; the camera pushes into the book (884, ease-in) | 35 mm; focus follows the page | The white bounce fill gives way to the gold light inside the book (876–890) | `common/book_portal.py` (`glow`, `push`) + the burst in `scene_04_english.py` |
+| 4g | 895–899 | **Book portal, part 2:** the lens passes through the middle of the right-hand page (895) into the golden tunnel — swirl, streaks, page scraps and sparks streaming past; EXIT B | 35 mm, forward 0.01 m/frame from 893; DOF off from 895 | Emission only (tunnel) | `book_portal.build`, `key_look` |
 
-**Sound cues**
-- 899–928 — soft tile flips (≈6, frames from the animation)
-- 937 — book slide (friction), 949 — book thump on the lectern
-- 970 — pen roll, 980 — pen tap against the ruler
-- 991 — window latch + hinge swing
-- 999–1019 — outdoor air rush, birds rising
+Books: 13 rigged flying books (12 + the hero) and 5 closed books that stay — hardcovers in navy, burgundy, forest green, mustard and other deep classics, cloth (woven) or leather (grain), a debossed tooled frame on the covers (gold-filled on some), raised bands with gold fillets on the rounded spines; no titles or brands. Printed pages: unreadable dash-text lines plus pictures, maps and charts (`tools/s04_textures.py` → `assets/textures/s04/page_atlas.png`, eight layouts chosen per page), slightly off-white, single thin sheets, translucent so they glow when backlit. Rig per book: two hinged covers carrying page blocks, a Geometry-Nodes spine following both cover angles, 7 page sheets flipping on the spine axis with a Simple Deform bend (tip trailing + wind flutter), recycled invisibly at the stacks. Per-frame clearance checks in the build (book–book, book–room/furniture, book–resting book, book–camera ≥ 0.12 m, page–camera ≥ 0.05 m, page–room; book portal: no flipping hero page within 0.05 m of the lens, the lens enters mid-page, nothing of the room in front of the tunnel on 895–899): **0 issues** (2026-11-30).
+
+**Sound cues:** `docs/sound-cues.md` → Scene 4.
 
 ---
 
-## Scene 6 — Football field (1020–1229, 7.0 s)
+## Scene 5 — Russian class (900–1109, 7.0 s)
 
-**ENTRY:** W at 1020 (from the sky, exposure settling).
-**EXIT:** W at 1229 (through a facade window into the IT class).
+Concept (user brief 2026-11-30): the camera emerges from the book portal into a completely **empty** Russian classroom — bare walls and floor, desaturated, cool and dim, a few dust motes; empty and waiting, never ruined. A bright warm light beam sweeps across the room from the right-hand (window) wall to the left, and colour flows in behind it (a world-space colour/saturation mask driven by the sweep — not a global fade): burgundy wainscot and feature panel, warm cream walls, dark walnut floor. Then, following the light from right to left, everything falls into place with weight. Built by `blender/scripts/scene_05_russian.py` → `blender/scenes/s05_russian.blend` (cue frames: `renders/_s05/events.json`).
+
+**On-screen text (CLAUDE.md exception, user 2026-11-30 — only here):** chalkboard, written letter by letter in chalk (Caveat Bold): `Добро пожаловать на урок русского языка!` (two lines, underlined) and `Привет — Salom`, `Книга — Kitob`, `Друг — Do’st`, `Школа — Maktab` (’ = U+2019); 33 Cyrillic alphabet cards `Аа … Яя` incl. `Ёё` (Montserrat Bold) on a string above the board. Spelling asserted in the build. No other words: book spines, painting and props carry no text; matryoshka dolls have floral fronts and no painted faces (no people, CLAUDE.md).
+
+**ENTRY:** B at 900 — inside the book-portal tunnel (same module, keyed from 895); the tunnel dissolves from its far end 905–913 and the camera emerges into the empty room; the glow is gone by 918. See Transitions → B.
+**EXIT:** V at 1109 — tilt-up 1087, one fast 360° pitch turn 1101–1118 around the cut 1109 → 1110. See Transitions → V.
+**Atmosphere:** empty: cool and dim (cool fill 9000 K, ceiling lights off, sun low) → after the sweep: warm late morning (sun 5000 K through the right-hand windows, warm window light) · burgundy + cream + dark walnut · green-shaded desk lamp (2900 K), opal pendant globes · camera language: **lateral track** at seated eye height from the right aisle to the left aisle, then a near-hold on the board · mood: a room waking up, classic and warm.
+
+| KF | Frame | In frame | Camera / lens | Light | Motion |
+|---|---|---|---|---|---|
+| 5a | 900–918 | The portal tunnel opens (905–913) onto the empty, grey classroom; the glow fades by 918 | 35 mm, forward 0.01 m/frame (B) 900–906, then eases down toward desk height | Portal emission → cool, dim room | `book_portal` |
+| 5b | 918–944 | **Beat 1 — empty and waiting.** Bare walls and floor, desaturated; a few dust motes | settles low in the right aisle (950) and starts the lateral track left | Cool fill, dim | Only the camera and the motes move |
+| 5c | 945–990 | **Beat 2 — the light sweep.** A bright warm beam sweeps right → left; colour flows in behind it (burgundy, cream, walnut) | lateral track continues | Beam (3900 K spot, haze makes it visible); the room warms | World-space colour mask follows the beam |
+| 5d | 966–1016 | **Beat 3 — everything falls into place**, right → left behind the light: sideboard 966, teacher's desk 972, 12 walnut desks 976–1010 (heavy thuds, small vibration, rows perfectly aligned), 24 chairs 981–1016; chalkboard slides down onto the wall 979 and locks 993; pendant lights drop on their cords and sway 1000–1016; alphabet string 1012, cards drop and swing 1015; bookcase of leather volumes 1016 | track continues | Pendants catch the light | Keyed physically based falls (ballistic, restitution per mass, damped rocking, contact vibration; no clipping — checked every frame) |
+| 5e | 996–1054 | Chalk writing, letter by letter (title underlined 1034); painting falls onto its nail 1021 and swings; matryoshka dolls bounce lightly 1025–1034; desk lamp lands 1034 and clicks on 1046; book stack 1040 | track ends left aisle 1084, board centred, focus 7.95 m | Desk lamp on | — |
+| 5f | 1087–1109 | Tilt up 7° (1087–1099), hold, then the very fast 360° pitch turn begins (1101); cut at the blurriest instant | 35 mm, position fixed | — | `vertical_flip.py`; shutter 1.0 on the turn |
+
+**Sound cues:** `docs/sound-cues.md` → Scene 5 (from `renders/_s05/events.json`).
+
+---
+
+## Scene 6 — Football field (1110–1319, 7.0 s)
+
+**ENTRY:** V at 1110 — the end of the 360° pitch turn (1110–1118), ending level in the stadium (`vertical_flip.py`). *(Scene 6 not built yet; its key frames below were planned for the old W entry and will be revised in its brief.)*
+**EXIT:** W at 1319 (through a facade window into the IT class).
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): midday · bright high sun (≈ 5600 K), short shadows, clear sky · saturated green turf · camera language: **aerial descent + low fast tracking** · mood: energy.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 6a | 1020 | Bright sky settles; below, a green artificial-turf pitch with white markings and goals, the school beside it: the real left building from the entrance photo (cream/beige, 3 storeys, brown roof edge), extended in the same style, slightly out of focus, with trees | 35 mm, looking 45° down, high (aerial descent) | Bright midday sun, short crisp shadows, clear sky | Descent eases out |
-| 6b | 1064 | Low over the grass; mown stripes; a ball (unbranded panels) rests on the centre spot | 24 mm, low fast tracking shot | Sun backlight, grass translucency | Camera glides at grass height |
-| 6c | 1108 | The ball starts rolling (pushed by a gust — no player), accelerates toward goal | 35 mm, tracking alongside | Same | Rolling physics, bounces off a small bump |
-| 6d | 1160 | The ball hits the net; the net ripples and catches the ball | 50 mm, behind the goal | Same | Net ripple (GN / light cloth), ball drops and settles |
-| 6e | 1186–1229 | Camera turns toward that building's facade and descends along it toward a ground-floor window until one pane fills the frame | 35 mm, forward-and-down | Sky reflection in the glass | Ease into W speed |
+| 6a | 1110 | Bright sky settles; below, a green artificial-turf pitch with white markings and goals, the school beside it: the real left building from the entrance photo (cream/beige, 3 storeys, brown roof edge), extended in the same style, slightly out of focus, with trees | 35 mm, looking 45° down, high (aerial descent) | Bright midday sun, short crisp shadows, clear sky | Descent eases out |
+| 6b | 1154 | Low over the grass; mown stripes; a ball (unbranded panels) rests on the centre spot | 24 mm, low fast tracking shot | Sun backlight, grass translucency | Camera glides at grass height |
+| 6c | 1198 | The ball starts rolling (pushed by a gust — no player), accelerates toward goal | 35 mm, tracking alongside | Same | Rolling physics, bounces off a small bump |
+| 6d | 1250 | The ball hits the net; the net ripples and catches the ball | 50 mm, behind the goal | Same | Net ripple (GN / light cloth), ball drops and settles |
+| 6e | 1276–1319 | Camera turns toward that building's facade and descends along it toward a ground-floor window until one pane fills the frame | 35 mm, forward-and-down | Sky reflection in the glass | Ease into W speed |
 
 **Sound cues**
-- 1020 — wind/air ambience swell; light birds
-- 1108 — ball thump (gust start)
-- 1125, 1141 — soft ball bounces on the turf
-- 1160 — net swish; 1171 — ball drop on the ground
-- 1160 — music accent (big hit)
-- 1213–1229 — soft glass "whoom" as the camera reaches the pane
+- 1110 — wind/air ambience swell; light birds
+- 1198 — ball thump (gust start)
+- 1215, 1231 — soft ball bounces on the turf
+- 1250 — net swish; 1261 — ball drop on the ground
+- 1250 — music accent (big hit)
+- 1303–1319 — soft glass "whoom" as the camera reaches the pane
 
 ---
 
-## Scene 7 — IT class (1230–1469, 8.0 s)
+## Scene 7 — IT class (1320–1559, 8.0 s)
 
-**ENTRY:** W at 1230 (through the window pane from outside).
-**EXIT:** S at 1469.
+**ENTRY:** W at 1320 (through the window pane from outside).
+**EXIT:** S at 1559.
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): early afternoon, blinds down · dark, blue/violet LED accents, glossy surfaces, screens as key light · camera language: **orbit** · mood: tech, mystery.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 7a | 1230 | Through the glass: rows of desks with monitors (all off); the sky reflection fades as the camera passes the pane | 35 mm, forward-and-down to desk height | Dark room (blinds down, thin daylight slits); blue/violet LED accents, glossy dark surfaces | Ease out of W speed |
-| 7b | 1270 | Monitors switch on in a wave down the rows; generic invented IDE/UI on the screens | 35 mm, slow orbit around the end of a row | Screens become the key light | Wave of power-on, 2-frame stagger |
-| 7c | 1330 | Close: keyboard keys depress by themselves in a typing rhythm; code appears on the screen | 85 mm, shallow DOF | Screen glow | Key travel with bottom-out and release |
-| 7d | 1390 | A small educational robot kit (generic) on a desk assembles: parts slide and click together, LEDs light up | 50 mm, orbit 30° | Screen + robot LEDs | Assemble with settles |
-| 7e | 1440–1469 | Tilt down → slab | → 24 mm, S | — | Ease into S |
+| 7a | 1320 | Through the glass: rows of desks with monitors (all off); the sky reflection fades as the camera passes the pane | 35 mm, forward-and-down to desk height | Dark room (blinds down, thin daylight slits); blue/violet LED accents, glossy dark surfaces | Ease out of W speed |
+| 7b | 1360 | Monitors switch on in a wave down the rows; generic invented IDE/UI on the screens | 35 mm, slow orbit around the end of a row | Screens become the key light | Wave of power-on, 2-frame stagger |
+| 7c | 1420 | Close: keyboard keys depress by themselves in a typing rhythm; code appears on the screen | 85 mm, shallow DOF | Screen glow | Key travel with bottom-out and release |
+| 7d | 1480 | A small educational robot kit (generic) on a desk assembles: parts slide and click together, LEDs light up | 50 mm, orbit 30° | Screen + robot LEDs | Assemble with settles |
+| 7e | 1530–1559 | Tilt down → slab | → 24 mm, S | — | Ease into S |
 
 **Sound cues**
-- 1230 — glass pass whoosh tail, interior hush
-- 1270–1300 — power-on chirps cascade (one per monitor row, frames from the animation)
-- 1330–1380 — mechanical keyboard typing (sync to key presses)
-- 1390–1420 — plastic clicks as robot parts lock (≈5)
-- 1420 — robot "ready" chirp
-- 1445–1469 — downward whoosh
+- 1320 — glass pass whoosh tail, interior hush
+- 1360–1390 — power-on chirps cascade (one per monitor row, frames from the animation)
+- 1420–1470 — mechanical keyboard typing (sync to key presses)
+- 1480–1510 — plastic clicks as robot parts lock (≈5)
+- 1510 — robot "ready" chirp
+- 1535–1559 — downward whoosh
 
 ---
 
-## Scene 8 — Cafeteria, plov (1470–1709, 8.0 s)
+## Scene 8 — Cafeteria, plov (1560–1799, 8.0 s)
 
-**ENTRY:** S at 1470.
-**EXIT:** H at 1709 (into the steam).
+**ENTRY:** S at 1560.
+**EXIT:** H at 1799 (into the steam).
 **Same building as scene 2:** the cafeteria's glass wall and interior come from `blender/scripts/kit_cafeteria.py` (`glass_wall()`, `interior()`, `materials()`), which scene 2 already shows from the courtyard (user, 2026-11-27: the cafeteria has a glass facade). Scene 8 builds the room from the same module, so the glass wall, frames, floor, tables, ceramics and pendant lamps match.
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): afternoon · warm golden light through a glass wall (≈ 3800–4200 K) · cream + terracotta, Uzbek blue-and-white ceramic accents (unbranded) · camera language: **top-down** bird's-eye glides, vertical descent into the steam · mood: home, hospitality.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 8a | 1470 | Top-down onto a clean, bright cafeteria: long tables, set places | 24 mm | Warm golden afternoon light through the glass wall; cream + terracotta, blue-and-white ceramics | Top-down glide along the tables |
-| 8b | 1520 | Large kazan on the serving counter, lid on | 50 mm, top-down glide over the counter onto the kazan | Golden key on the kazan | Lid lifts and slides aside; steam billows (volume) |
-| 8c | 1575 | Close on the plov: glossy rice, carrot strips, chickpeas, meat | 100 mm, shallow DOF, f/2 | Warm backlight through the steam | Steam drifts; slow rack focus |
-| 8d | 1620 | A plate on the table receives the plov: rice grains cascade and settle into a mound, garnish lands | 50 mm, slight top angle | Warm | GN drop-and-settle; small bounce of grains |
-| 8e | 1670–1709 | Camera rises over the kazan and descends straight down into the steam column until warm haze fills the frame | 35 mm, top-down | Steam lit warm 3200 K | Ease into H |
+| 8a | 1560 | Top-down onto a clean, bright cafeteria: long tables, set places | 24 mm | Warm golden afternoon light through the glass wall; cream + terracotta, blue-and-white ceramics | Top-down glide along the tables |
+| 8b | 1610 | Large kazan on the serving counter, lid on | 50 mm, top-down glide over the counter onto the kazan | Golden key on the kazan | Lid lifts and slides aside; steam billows (volume) |
+| 8c | 1665 | Close on the plov: glossy rice, carrot strips, chickpeas, meat | 100 mm, shallow DOF, f/2 | Warm backlight through the steam | Steam drifts; slow rack focus |
+| 8d | 1710 | A plate on the table receives the plov: rice grains cascade and settle into a mound, garnish lands | 50 mm, slight top angle | Warm | GN drop-and-settle; small bounce of grains |
+| 8e | 1760–1799 | Camera rises over the kazan and descends straight down into the steam column until warm haze fills the frame | 35 mm, top-down | Steam lit warm 3200 K | Ease into H |
 
 **Sound cues**
-- 1470 — soft cafeteria room tone (no voices)
-- 1520 — heavy metal lid lift; 1535 — lid set down clank
-- 1520 — steam hiss swell
-- 1620–1640 — rice pour / grain cascade
-- 1642 — plate settle tap
-- 1680–1709 — steam hiss rising into a soft airy whoosh
+- 1560 — soft cafeteria room tone (no voices)
+- 1610 — heavy metal lid lift; 1625 — lid set down clank
+- 1610 — steam hiss swell
+- 1710–1730 — rice pour / grain cascade
+- 1732 — plate settle tap
+- 1770–1799 — steam hiss rising into a soft airy whoosh
 
 ---
 
-## Scene 9 — Dormitory (1710–1919, 7.0 s)
+## Scene 9 — Dormitory (1800–2009, 7.0 s)
 
-**ENTRY:** H at 1710 (warm haze resolves into the frosted ceiling-lamp glow).
-**EXIT:** S at 1919 → handed to Remotion as the first frame of scene 10.
+**ENTRY:** H at 1800 (warm haze resolves into the frosted ceiling-lamp glow).
+**EXIT:** S at 2009 → handed to Remotion as the first frame of scene 10.
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): evening · warm lamps (≈ 2700–2900 K), deep blue window light · muted sage + beige, soft textiles · camera language: **slow lateral slide**, gentle drift · mood: cozy, safe.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 9a | 1710 | Lamp glow pulls into focus; the camera descends past the lamp; the tidy dorm room below: beds, desks, wardrobes | 35 mm, top-down → tilt to horizontal | Evening, warm 2800 K lamps, deep blue window light | Ease out of H |
-| 9b | 1750 | A folded blanket on a bed unfolds and settles across the mattress | 35 mm | Warm lamps | Cloth sim: lift, unfold, drape, settle |
-| 9c | 1810 | Pillow drops lightly into place; bedside lamp clicks on | 50 mm, shallow DOF | Lamp key turns on | Pillow compression is physical (shape key), no cartoon squash |
-| 9d | 1860 | Window: curtains close gently; night sky outside | 35 mm, slow lateral slide to the window | Moonlight cool rim + warm interior | Curtain cloth |
-| 9e | 1895–1919 | Tilt down → slab | → 24 mm, S | — | Ease into S |
+| 9a | 1800 | Lamp glow pulls into focus; the camera descends past the lamp; the tidy dorm room below: beds, desks, wardrobes | 35 mm, top-down → tilt to horizontal | Evening, warm 2800 K lamps, deep blue window light | Ease out of H |
+| 9b | 1840 | A folded blanket on a bed unfolds and settles across the mattress | 35 mm | Warm lamps | Cloth sim: lift, unfold, drape, settle |
+| 9c | 1900 | Pillow drops lightly into place; bedside lamp clicks on | 50 mm, shallow DOF | Lamp key turns on | Pillow compression is physical (shape key), no cartoon squash |
+| 9d | 1950 | Window: curtains close gently; night sky outside | 35 mm, slow lateral slide to the window | Moonlight cool rim + warm interior | Curtain cloth |
+| 9e | 1985–2009 | Tilt down → slab | → 24 mm, S | — | Ease into S |
 
 **Sound cues**
-- 1710 — warm low pad swell (music)
-- 1750 — blanket fabric whoosh; 1780 — soft settle
-- 1810 — pillow soft thump; 1822 — lamp switch click
-- 1860 — curtain rings slide
-- 1900–1919 — deep downward whoosh (bigger, builds into the rewind)
+- 1800 — warm low pad swell (music)
+- 1840 — blanket fabric whoosh; 1870 — soft settle
+- 1900 — pillow soft thump; 1912 — lamp switch click
+- 1950 — curtain rings slide
+- 1990–2009 — deep downward whoosh (bigger, builds into the rewind)
 
 ---
 
-## Scene 10 — Rewind (1920–2069, 5.0 s) — Remotion
+## Scene 10 — Rewind (2010–2129, 4.0 s) — Remotion
 
-Pending decision Q1 in `docs/production-plan.md`. Proposal below.
+Pending decision Q1 in `docs/production-plan.md`. Proposal below. Shortened 5 → 4 s on 2026-11-28 (user: the second goes to scene 4).
 
-**ENTRY:** 1920 = slab frame identical to the scene 9 exit (Remotion shows the rendered S frame).
-**EXIT:** 2069 = scene 1's first frame (website glow), shrinking to a point of light at the centre of scene 11's wordmark (transition L).
+**ENTRY:** 2010 = slab frame identical to the scene 9 exit (Remotion shows the rendered S frame).
+**EXIT:** 2129 = scene 1's first frame (website glow), shrinking to a point of light at the centre of scene 11's wordmark (transition L).
 
 | KF | Frame | In frame | Motion |
 |---|---|---|---|
-| 10a | 1920 | Slab frame (from the scene 9 exit) | Transition P: the frame shrinks into one cell of a vertical film strip |
-| 10b | 1950 | The full strip: scenes 1–9 as stacked frames with thin separators, each playing its footage in reverse | The strip scrolls **upward** past a fixed camera (the camera never goes up), accelerating |
-| 10c | 2010 | Strip at peak speed; motion-blurred frames | Speed-ramp peak |
-| 10d | 2050 | The strip decelerates and stops on scene 1's frame (monitor glow) | Ease out |
-| 10e | 2069 | Scene 1's frame shrinks to a point of light | Transition L |
+| 10a | 2010 | Slab frame (from the scene 9 exit) | Transition P: the frame shrinks into one cell of a vertical film strip |
+| 10b | 2034 | The full strip: scenes 1–9 as stacked frames with thin separators, each playing its footage in reverse | The strip scrolls **upward** past a fixed camera (the camera never goes up), accelerating |
+| 10c | 2082 | Strip at peak speed; motion-blurred frames | Speed-ramp peak |
+| 10d | 2114 | The strip decelerates and stops on scene 1's frame (monitor glow) | Ease out |
+| 10e | 2129 | Scene 1's frame shrinks to a point of light | Transition L |
 
 **Sound cues**
-- 1920 — tape/vinyl rewind "zip" start, pitch rising to 2010
-- 2010 — music build peak
-- 2050 — brake/stop thud
-- 2060–2069 — reverse-reverb swell into the reveal
+- 2010 — tape/vinyl rewind "zip" start, pitch rising to 2082
+- 2082 — music build peak
+- 2114 — brake/stop thud
+- 2122–2129 — reverse-reverb swell into the reveal
 
 ---
 
-## Scene 11 — Brand reveal (2070–2249, 6.0 s)
+## Scene 11 — Brand reveal (2130–2309, 6.0 s)
 
-**ENTRY:** L at 2070 — point of light at the frame centre (matches 10e).
-**EXIT:** 2249 — final frame, wordmark held; fade to black 2235–2249.
+**ENTRY:** L at 2130 — point of light at the frame centre (matches 10e).
+**EXIT:** 2309 — final frame, wordmark held; fade to black 2295–2309.
 
 Built as a Blender light/background plate + the wordmark composited in Remotion. **No symbol or emblem.** An optional logo slot (`src/brand.ts` → `logoFile`, currently `null`) sits above the wordmark; when it is empty, the wordmark is centred and the layout is complete without it.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 11a | 2070 | Point of light on a deep dark background | 50 mm, locked | Single warm light | The light blooms into a soft horizontal glow |
-| 11b | 2100 | The wordmark **ZIYO YOG’DUSI** (U+2019, font verified) resolves out of the glow, letters stepping in left → right | Locked, very slow push-in (scale 1.00 → 1.03) | Warm key + soft rim | Per-letter opacity/tracking ease-in, no bounce |
-| 11c | 2150 | Full wordmark; a light sweep passes across the letters | Locked | Light sweep | Sweep ease-in-out |
-| 11d | 2200 | Hold | Locked | — | Still |
-| 11e | 2235–2249 | Fade to black | — | — | — |
+| 11a | 2130 | Point of light on a deep dark background | 50 mm, locked | Single warm light | The light blooms into a soft horizontal glow |
+| 11b | 2160 | The wordmark **ZIYO YOG’DUSI** (U+2019, font verified) resolves out of the glow, letters stepping in left → right | Locked, very slow push-in (scale 1.00 → 1.03) | Warm key + soft rim | Per-letter opacity/tracking ease-in, no bounce |
+| 11c | 2210 | Full wordmark; a light sweep passes across the letters | Locked | Light sweep | Sweep ease-in-out |
+| 11d | 2260 | Hold | Locked | — | Still |
+| 11e | 2295–2309 | Fade to black | — | — | — |
 
-If a logo is added later: it fades/scales in above the wordmark at 2100–2130 and the wordmark follows at 2130; all frame numbers stay inside this scene.
+If a logo is added later: it fades/scales in above the wordmark at 2160–2190 and the wordmark follows at 2190; all frame numbers stay inside this scene.
 
 **Sound cues**
-- 2070 — soft shimmer
-- 2100–2140 — subtle airy "letter" ticks (one per letter group)
-- 2150 — brand chime (final musical accent)
-- 2249 — music end (tail cut/fade to fit)
+- 2130 — soft shimmer
+- 2160–2200 — subtle airy "letter" ticks (one per letter group)
+- 2210 — brand chime (final musical accent)
+- 2309 — music end (tail cut/fade to fit)

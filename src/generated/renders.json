@@ -26,5 +26,19 @@
     "count": 150,
     "pad": 4,
     "ext": "png"
+  },
+  "s04_english": {
+    "dir": "renders/s04_english",
+    "first": 660,
+    "count": 240,
+    "pad": 4,
+    "ext": "png"
+  },
+  "s05_russian": {
+    "dir": "renders/s05_russian",
+    "first": 900,
+    "count": 210,
+    "pad": 4,
+    "ext": "png"
   }
 }

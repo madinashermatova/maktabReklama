@@ -1,7 +1,7 @@
 {
   "_comment": "GENERATED from src/timeline.ts by scripts/export-timeline.mjs — do not edit by hand.",
   "fps": 30,
-  "totalFrames": 2250,
+  "totalFrames": 2310,
   "baseWidth": 1920,
   "baseHeight": 1080,
   "previewPercentage": 50,
@@ -48,96 +48,96 @@
       "id": "s04_english",
       "name": "English class",
       "from": 660,
-      "end": 869,
-      "durationInFrames": 210,
+      "end": 899,
+      "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s04_english",
       "blendFrom": 660,
-      "blendEnd": 869
+      "blendEnd": 899
     },
     {
       "index": 5,
       "id": "s05_russian",
       "name": "Russian class",
-      "from": 870,
-      "end": 1019,
-      "durationInFrames": 150,
+      "from": 900,
+      "end": 1109,
+      "durationInFrames": 210,
       "source": "blender",
       "framesDir": "renders/s05_russian",
-      "blendFrom": 870,
-      "blendEnd": 1019
+      "blendFrom": 900,
+      "blendEnd": 1109
     },
     {
       "index": 6,
       "id": "s06_football",
       "name": "Football field",
-      "from": 1020,
-      "end": 1229,
+      "from": 1110,
+      "end": 1319,
       "durationInFrames": 210,
       "source": "blender",
       "framesDir": "renders/s06_football",
-      "blendFrom": 1020,
-      "blendEnd": 1229
+      "blendFrom": 1110,
+      "blendEnd": 1319
     },
     {
       "index": 7,
       "id": "s07_it",
       "name": "IT class",
-      "from": 1230,
-      "end": 1469,
+      "from": 1320,
+      "end": 1559,
       "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s07_it",
-      "blendFrom": 1230,
-      "blendEnd": 1469
+      "blendFrom": 1320,
+      "blendEnd": 1559
     },
     {
       "index": 8,
       "id": "s08_cafeteria",
       "name": "Cafeteria — plov",
-      "from": 1470,
-      "end": 1709,
+      "from": 1560,
+      "end": 1799,
       "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s08_cafeteria",
-      "blendFrom": 1470,
-      "blendEnd": 1709
+      "blendFrom": 1560,
+      "blendEnd": 1799
     },
     {
       "index": 9,
       "id": "s09_dormitory",
       "name": "Dormitory",
-      "from": 1710,
-      "end": 1919,
+      "from": 1800,
+      "end": 2009,
       "durationInFrames": 210,
       "source": "blender",
       "framesDir": "renders/s09_dormitory",
-      "blendFrom": 1710,
-      "blendEnd": 1919
+      "blendFrom": 1800,
+      "blendEnd": 2009
     },
     {
       "index": 10,
       "id": "s10_rewind",
       "name": "Rewind",
-      "from": 1920,
-      "end": 2069,
-      "durationInFrames": 150,
+      "from": 2010,
+      "end": 2129,
+      "durationInFrames": 120,
       "source": "remotion",
       "framesDir": "renders/s10_rewind",
-      "blendFrom": 1920,
-      "blendEnd": 2069
+      "blendFrom": 2010,
+      "blendEnd": 2129
     },
     {
       "index": 11,
       "id": "s11_brand",
       "name": "Brand reveal",
-      "from": 2070,
-      "end": 2249,
+      "from": 2130,
+      "end": 2309,
       "durationInFrames": 180,
       "source": "blender",
       "framesDir": "renders/s11_brand",
-      "blendFrom": 2070,
-      "blendEnd": 2249
+      "blendFrom": 2130,
+      "blendEnd": 2309
     }
   ],
   "s02": {

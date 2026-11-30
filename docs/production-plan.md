@@ -1,27 +1,27 @@
 # Production plan — ZIYO YOG’DUSI commercial
 
-75 s · 30 fps · 2250 frames (0–2249) · EEVEE · preview 960×540 @ ~16 samples · final 1920×1080.
+77 s · 30 fps · 2310 frames (0–2309, since 2026-11-30; was 75 s) · EEVEE · preview 960×540 @ ~16 samples · final 1920×1080.
 Rules: see `CLAUDE.md`. Shot-level detail: `docs/storyboard.md`. Progress: `docs/status.md`.
 
 ## 1. Scene table
 
-Frame ranges are inclusive. Ranges live in `src/timeline.ts`. **Revised 2026-11-27 (user):** scene 2 6 → 8 s (270–509); the 2 s come from scene 5 (6 → 5 s) and scene 6 (8 → 7 s); scenes 3–6 shift; scene 1 and scenes 7–11 unchanged. Scene 3 is not re-rendered: its `.blend` and frames stay numbered 450–599 (`blendFrom: 450`) and Remotion plays them at 510–659.
+Frame ranges are inclusive. Ranges live in `src/timeline.ts`. **Revised 2026-11-27 (user):** scene 2 6 → 8 s (270–509); the 2 s come from scene 5 (6 → 5 s) and scene 6 (8 → 7 s); scenes 3–6 shift; scene 1 and scenes 7–11 unchanged. Scene 3 is not re-rendered: its `.blend` and frames stay numbered 450–599 (`blendFrom: 450`) and Remotion plays them at 510–659. **Revised 2026-11-28 (user):** scene 4 7 → 8 s (660–899), scene 10 5 → 4 s (1950–2069); scenes 5–9 shift by +30 frames. **Revised 2026-11-30 (user brief, scene 5):** scene 5 5 → 7 s (900–1109); scenes 6–11 shift by +60 frames; total 77 s (the brief allows 65–80 s).
 
 | # | Name | Start | End | Frames | Seconds | Technique | Main risk | Fallback |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Website | 0 | 269 | 270 | 9.0 | Mixed: Remotion renders the invented website UI (hero image = the real entrance photo, sky replaced) as a frame sequence → used as screen texture on a Blender monitor; code-melt liquid in Blender | Code-melt liquid looks fake or is too heavy | 2D gooey-drip melt in Remotion (SVG/blur-threshold filter) over the Blender plate |
 | 2 | Turnstile with Face ID | 270 | 509 | 240 | 8.0 | Mixed: opens on the 3D replica of the real entrance (`blender/kit/entrance.blend`, photo-matched), toward the guard booth; the one real Face ID turnstile in the passage beside it (user, 2026-11-27), then a calm glide toward the glass cafeteria (shared with scene 8) and a dive into the paving; scan UI (abstract dot/mesh lattice, scan line, dots lighting in sequence) made in Remotion as a screen texture | The scan graphic reads as a face, or the action is unclear without people | Flat square dot lattice with no face-like features; simplify to scan line + green state + gate opening |
 | 3 | CCTV | 510 | 659 | 150 | 5.0 | Mixed: Blender security-room set + monitor wall; feeds are low-res re-renders of other scene sets; Remotion adds generic CCTV overlay (REC dot, grid, camera IDs) | Rendering extra feed angles costs time; feeds must not look like real CCTV branding | Feeds use stills from other scenes with slow Remotion pans |
-| 4 | English class | 660 | 869 | 210 | 7.0 | Blender | Empty classroom feels lifeless | Motion through objects: books unfold, letters on board assemble, globe rotates, curtain cloth breathes |
-| 5 | Russian class | 870 | 1019 | 150 | 5.0 | Blender (shares classroom kit with 4, different dressing) | Looks like a copy of scene 4 | Different camera path, colour accent, props (Cyrillic alphabet chart, literature books) |
-| 6 | Football field | 1020 | 1229 | 210 | 7.0 | Blender | Grass density + outdoor lighting on iGPU; long render | GN grass only near camera, textured + displaced ground far away; HDRI sky |
-| 7 | IT class | 1230 | 1469 | 240 | 8.0 | Mixed: Blender room + Remotion-made generic code/UI on screens as textures | Many screens = many textures; generic UI must not resemble real OS | One shared screen sequence, offset per monitor |
-| 8 | Cafeteria — plov | 1470 | 1709 | 240 | 8.0 | Blender | Plov (rice grains, steam) hard to make appetising | Shader-based rice mound with displacement + a few GN grains on top; steam as animated volume, fallback alpha cards |
-| 9 | Dormitory | 1710 | 1919 | 210 | 7.0 | Blender | Cloth blanket sim instability | Shape-key / lattice animated blanket |
-| 10 | Rewind | 1920 | 2069 | 150 | 5.0 | Remotion, reusing rendered frames of scenes 1–9 | Conflicts with "camera always travels down" (see open question Q1) | Simple accelerating montage (no reversed motion) |
-| 11 | Brand reveal | 2070 | 2249 | 180 | 6.0 | Mixed: Blender light/background plate + typographic wordmark `ZIYO YOG’DUSI` composited in Remotion; optional logo slot (`src/brand.ts`, empty for now) | Font without native ’ (U+2019) glyph or without commercial licence | Choose another OFL font that passes the glyph check; never fall back to a substitute glyph |
+| 4 | English class | 660 | 899 | 240 | 8.0 | Blender | Room does not read as an English class; flying books clip or look random | Board text + alphabet cards (user exception), flags, pictures of iconic places; per-frame clearance checks; choreographed vortex |
+| 5 | Russian class | 900 | 1109 | 210 | 7.0 | Blender (shares the classroom kit with 4): empty grey room → light sweep, colour flows in → everything falls into place (keyed physically based falls); entry = book portal from scene 4, exit = vertical flip | Looks like a copy of scene 4; falls look weightless or clip | Different palette (burgundy/cream/walnut), lateral track, chalkboard + Cyrillic cards (user exception); per-frame clearance checks |
+| 6 | Football field | 1110 | 1319 | 210 | 7.0 | Blender | Grass density + outdoor lighting on iGPU; long render | GN grass only near camera, textured + displaced ground far away; HDRI sky |
+| 7 | IT class | 1320 | 1559 | 240 | 8.0 | Mixed: Blender room + Remotion-made generic code/UI on screens as textures | Many screens = many textures; generic UI must not resemble real OS | One shared screen sequence, offset per monitor |
+| 8 | Cafeteria — plov | 1560 | 1799 | 240 | 8.0 | Blender | Plov (rice grains, steam) hard to make appetising | Shader-based rice mound with displacement + a few GN grains on top; steam as animated volume, fallback alpha cards |
+| 9 | Dormitory | 1800 | 2009 | 210 | 7.0 | Blender | Cloth blanket sim instability | Shape-key / lattice animated blanket |
+| 10 | Rewind | 2010 | 2129 | 120 | 4.0 | Remotion, reusing rendered frames of scenes 1–9 | Conflicts with "camera always travels down" (see open question Q1) | Simple accelerating montage (no reversed motion) |
+| 11 | Brand reveal | 2130 | 2309 | 180 | 6.0 | Mixed: Blender light/background plate + typographic wordmark `ZIYO YOG’DUSI` composited in Remotion; optional logo slot (`src/brand.ts`, empty for now) | Font without native ’ (U+2019) glyph or without commercial licence | Choose another OFL font that passes the glyph check; never fall back to a substitute glyph |
 
-Total 2250 frames ✔. Blender-rendered frames: scenes 1–9 + 11 ≈ **2100 frames**; scene 10 is pure Remotion.
+Total 2310 frames ✔. Blender-rendered frames: scenes 1–9 + 11 ≈ **2190 frames**; scene 10 is pure Remotion.
 
 ### World layout (vertical film strip)
 
@@ -32,8 +32,8 @@ Each scene lives in its own `.blend` around its own origin. The camera always tr
 | 1 → 2 | D — Photo-to-3D dissolve (real entrance photo on the website → 3D replica, toward the guard booth and the turnstile beside it) |
 | 2 → 3 | S — Floor slab |
 | 3 → 4 | C — Lens pass into the CCTV dome lens (replaces F, user decision 2026-11-26) |
-| 4 → 5 | S — Floor slab |
-| 5 → 6 | W — Window / sky pass (classroom window → sky over the stadium) |
+| 4 → 5 | B — Book portal: golden light bursts from the hero book, the camera enters it, a short golden tunnel, emerging into the empty Russian classroom (user decision 2026-11-30; replaces the page wipe of 2026-11-28) |
+| 5 → 6 | V — Vertical flip: fixed position, one very fast 360° pitch turn, cut at the blurriest instant (user brief 2026-11-30; replaces W) |
 | 6 → 7 | W — Facade window pass (stadium → IT class) |
 | 7 → 8 | S — Floor slab |
 | 8 → 9 | H — Haze match (plov steam → dorm lamp glow) |
