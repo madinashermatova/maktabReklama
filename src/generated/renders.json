@@ -40,5 +40,12 @@
     "count": 210,
     "pad": 4,
     "ext": "png"
+  },
+  "s06_football": {
+    "dir": "renders/s06_football",
+    "first": 1110,
+    "count": 240,
+    "pad": 4,
+    "ext": "png"
   }
 }
