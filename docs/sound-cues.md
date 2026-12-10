@@ -125,3 +125,29 @@ Frames from the build (`renders/_s06/events.json`, written by `blender/scripts/s
 | s06_ball_roll | 1301 → 1319 | rolls to a stop | soft rolling patter on turf, fading |
 | s06_vortex | 1298 → 1349 | the goal mouth becomes a swirling black hole | deep swirling whoosh, low sub, rising |
 | s06_dive | 1314 → 1349 | the camera lifts, rolls right → left and dives into the vortex | accelerating rolling whoosh, cut to near-silence in the darkness (1345–1349), continuing into scene 7 |
+
+## Scene 7 — IT & Programming Room (1350–1604)
+
+Frames from the build (`renders/_s07/events.json`, written by `blender/scripts/scene_07_it.py`; typing schedule from `tools/s07_textures.py` → `blender/cache/s07/board/typing.json`). User brief 2026-12-09. No voices, no TTS. Mix: clicks and plips crisp but never louder than the earlier scenes' SFX. Seeded small pitch/volume variation per click/plip (deterministic).
+
+| Id | Frame(s) | Event (picture) | Sound |
+|---|---|---|---|
+| s07_portal_tail | 1350 → 1368 | iris opens from the scene-6 vortex darkness onto the dark room | tail of the scene-6 dive whoosh fading into a low room tone |
+| s07_flicker_buzz | 1372, 1381, 1402 (+ low buzz between, 1368–1409) | ceiling tiles flicker in bursts (faulty driver) | electrical buzz / crackle on every burst; faint buzz in between |
+| s07_spark | 1392 | one downlight sparks, sparks fall | sharp "tzz" + tiny crackle |
+| s07_clunk | **1410** (frame-accurate) | heavy relay → power-up | heavy relay CLUNK |
+| s07_spool | 1411 → 1428 | lights come on front → back, overshoot + settle | rising engine/turbine spool |
+| s07_hum | 1428 → 1560 | room lit | very low constant electrical hum |
+| s07_blips | 1422, 1424, 1426, 1428, 1431, 1433, 1435, 1437, 1439, 1442, 1444, 1446, 1448 | 13 monitors boot one by one | tiny soft digital blip each, pitch rising one step per monitor (step = order 0–12) |
+| s07_board_wake | 1446 | smart board wakes (gold edge glow) | soft warm power-on tone |
+| s07_keys | 1454×3, 1455×3, 1456×3, 1457×3, 1458×3, 1459×3, 1460×3, 1461×3, 1463×3, 1464×3, 1465×3, 1466×3, 1467×3, 1468×3, 1469×3, 1470×3, 1471×3, 1472×2, 1473×3, 1475×2, 1476×3, 1477×3, 1478×2, 1479×3, 1480×3, 1481×2, 1482×2, 1483×3, 1484×3, 1485×2, 1486×3, 1487×3, 1488×3, 1489×3, 1490×2, 1491×3 | every typed character appears (101 keystrokes, 1454–1492) | mechanical keyboard click per character (×2 / ×3 = that many characters appear in that frame: spread the clicks ≈ 11 ms apart inside the frame) |
+| s07_enter | 1462, 1474, 1474, 1481 | line breaks (two at 1474: the empty line) | soft "enter" thock |
+| s07_ting | 1502 | output panel in place (slides up 1495–1502) | gentle success "ting" |
+| s07_melt | 1512 → 1560 | the code softens, sags and drips | low stretchy "melt" swell |
+| s07_plips | 1541 (×0.8), 1546 (×0.96), 1547 (×1.12), 1549 (×0.84), 1552 (×1.0), 1552 (×1.16), 1552 (×0.88), 1553 (×1.04), 1556 (×1.2), 1559 (×0.92), 1559 (×1.08), 1564 (×0.8), 1567 (×0.96) | each 3D drop hits the floor (pitch factor in brackets) | glossy liquid "plip", varied pitch |
+| s07_splash | 1541 | the puddle forms and spreads | soft liquid splash, small ripples |
+| s07_whip | 1560 → 1578 | camera yaws left 38° | short whip-pan whoosh |
+| s07_dive | 1578 → 1604 | exponential dive into the left wall | rising whoosh |
+| s07_thump | 1598 | the lens meets the wall and passes through | muffled "thump" |
+| s07_handoff | 1601 → 1604 | clean navy streak frame | whoosh peak cut cleanly at 1604/1605 into scene 8 |
+

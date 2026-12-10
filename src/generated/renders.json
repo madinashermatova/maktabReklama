@@ -47,5 +47,12 @@
     "count": 240,
     "pad": 4,
     "ext": "png"
+  },
+  "s07_it": {
+    "dir": "renders/s07_it",
+    "first": 1350,
+    "count": 255,
+    "pad": 4,
+    "ext": "png"
   }
 }

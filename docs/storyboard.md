@@ -1,6 +1,6 @@
 # Storyboard — ZIYO YOG’DUSI commercial
 
-30 fps · frames are absolute film frames (0–2339 since 2026-11-30; `src/timeline.ts` is the only source of ranges). Timeline revised 2026-11-27: scene 2 → 8 s (270–509), scene 3 moved to 510–659 (not re-rendered: its `.blend` and frames keep their 450–599 numbering, `blendFrom` in `src/timeline.ts`; Blender frame = film frame − 60), scene 5 → 5 s, scene 6 → 7 s; total still 75 s. **Revised 2026-11-28 (user):** scene 4 → 8 s (660–899), the second taken from scene 10 (5 → 4 s, then 1950–2069); scenes 5–9 shift by +30 frames. **Revised 2026-11-30 (user brief, scene 5):** scene 5 → 7 s (900–1109); scenes 6–11 shift by +60 frames; total 77 s = 2310 frames. **Revised 2026-11-30 (user, scene 6 revision):** scene 6 → 8 s (1110–1349); scenes 7–11 shift by +30 frames; total 78 s = 2340 frames (0–2339). No people, no voice, no subtitles.
+30 fps · frames are absolute film frames (0–2354 since 2026-12-09, scene 7 → 8.5 s; 0–2339 from 2026-11-30; `src/timeline.ts` is the only source of ranges). Timeline revised 2026-11-27: scene 2 → 8 s (270–509), scene 3 moved to 510–659 (not re-rendered: its `.blend` and frames keep their 450–599 numbering, `blendFrom` in `src/timeline.ts`; Blender frame = film frame − 60), scene 5 → 5 s, scene 6 → 7 s; total still 75 s. **Revised 2026-11-28 (user):** scene 4 → 8 s (660–899), the second taken from scene 10 (5 → 4 s, then 1950–2069); scenes 5–9 shift by +30 frames. **Revised 2026-11-30 (user brief, scene 5):** scene 5 → 7 s (900–1109); scenes 6–11 shift by +60 frames; total 77 s = 2310 frames. **Revised 2026-11-30 (user, scene 6 revision):** scene 6 → 8 s (1110–1349); scenes 7–11 shift by +30 frames; total 78 s = 2340 frames (0–2339). No people, no voice, no subtitles.
 One school day, morning (scene 2) to evening (scene 9); every room has its own atmosphere and camera language (`docs/design-language.md` → Room atmospheres, binding). CCTV cameras only in scene 3 (exception: the real camera in the entrance photo / replica).
 Lens values are full-frame equivalent (36 mm sensor). "KF" = key frame.
 Sound cues listed here are copied into `docs/sound-cues.md` once frames are locked; all SFX are made with ElevenLabs `text_to_sound_effects` into `assets/audio/sfx/`. Music: your licensed instrumental track (`assets/audio/music/`), edited to hit the marked accents.
@@ -9,7 +9,7 @@ Sound cues listed here are copied into `docs/sound-cues.md` once frames are lock
 
 ## Transitions
 
-The floor-slab pass is the default; eight transition types are used in total. Every transition moves the camera downward (or forward-and-down) and has a matched EXIT/ENTRY definition. Camera paths on both sides of every cut come from one shared module (`blender/scripts/common/camera_handoff.py`).
+The floor-slab pass is the default; nine transition types are used in total (N added 2026-12-09). Every transition moves the camera downward (or forward-and-down) and has a matched EXIT/ENTRY definition. Camera paths on both sides of every cut come from one shared module (`blender/scripts/common/camera_handoff.py`).
 
 | Cut | Frame (exit → entry) | Type | Motivation |
 |---|---|---|---|
@@ -19,10 +19,10 @@ The floor-slab pass is the default; eight transition types are used in total. Ev
 | 4 → 5 | 899 → 900 | **B — Book portal** (user decision 2026-11-30; replaces the page wipe of 2026-11-28, which replaced S) | The breeze becomes a vortex of books; the hero book stops in front of the lens, riffling; golden light bursts out of it, the camera pushes into the book and through its page into a short golden portal tunnel; in scene 5 the tunnel dissolves and the camera emerges into the empty grey Russian classroom. Never a flat white frame |
 | 5 → 6 | 1109 → 1110 | **V — Vertical flip** (user brief 2026-11-30; replaces W) | The filled classroom; the camera stays in place, tilts up slightly, then one very fast full pitch turn NOSE-DOWN (user, 2026-11-30); the cut sits at the fastest, blurriest instant; scene 6 ends the turn level in the stadium (`common/vertical_flip.py`) |
 | 6 → 7 | 1349 → 1350 | **X — Black-hole vortex** (user revision 2026-11-30; replaces W) | The space inside goal A's mouth becomes a swirling dark vortex (blue edge glow, layered, never a flat black square); the camera lifts off, rolls right → left around its forward axis and dives in; darkness fills the frame and scene 7 opens from that darkness |
-| 7 → 8 | 1589 → 1590 | **S — Floor-slab pass** | — |
-| 8 → 9 | 1829 → 1830 | **H — Haze match** | Camera descends into the plov steam; warm white haze fills the frame; it resolves into the glow of the dormitory's frosted ceiling lamp |
-| 9 → 10 | 2039 → 2040 | **S → P — Slab, then film-strip pull-back** (Remotion) | The slab frame shrinks into one cell of the vertical film strip |
-| 10 → 11 | 2159 → 2160 | **L — Point-of-light** | The last strip frame collapses to a point of light that blooms into the wordmark |
+| 7 → 8 | 1604 → 1605 | **N — Wall dive into navy streaks** (user brief 2026-12-09; replaces S) | The camera yaws left toward the rack and the “</>” sign and dives forward-and-down into the left wall (exponential ease-in, motion blur, light RGB split); it passes through into a navy #0B1F4B frame with horizontal light streaks; scene 8 opens from that navy streak frame |
+| 8 → 9 | 1844 → 1845 | **H — Haze match** | Camera descends into the plov steam; warm white haze fills the frame; it resolves into the glow of the dormitory's frosted ceiling lamp |
+| 9 → 10 | 2054 → 2055 | **S → P — Slab, then film-strip pull-back** (Remotion) | The slab frame shrinks into one cell of the vertical film strip |
+| 10 → 11 | 2174 → 2175 | **L — Point-of-light** | The last strip frame collapses to a point of light that blooms into the wordmark |
 
 ### S — Floor-slab pass (default)
 Shared slab kit piece `PIECE_slab` in `blender/kit/school_kit.blend` (1.2 m thick: concrete decks, sealed cavity with ribs, cable trays, duct, warm LED strips). The cut sits at the slab midpoint.
@@ -87,12 +87,19 @@ The camera stays exactly where it is (no rise, no move). It tilts up slightly on
 | Property | EXIT 1349 | ENTRY 1350 |
 |---|---|---|
 | Frame content | darkness: the camera is inside the vortex tunnel behind goal A's mouth — near-black (≤ 3/255) with a faint deep-blue drift | the same darkness; scene 7 (IT room) opens from it |
-| Camera | 24 mm, moving forward-and-down ≈ 0.32 m/frame, roll finished (360° right → left, 1314–1342) | same speed, eases out |
+| Camera | 24 mm, moving forward-and-down ≈ 0.32 m/frame, roll finished (360° right → left, 1314–1342) | scene 7: a camera-space darkness veil (same near-black + deep-blue drift) covers the frame; an iris opens on the dark IT room 1351–1368 (35 mm, slow forward drift) — the lens/speed change is never visible |
 | Light | none in frame (vortex glow behind the camera) | — |
 | Module | `scene_06_football.py` (vortex layers, tunnel, `EXIT_ANCHOR_X`); `_common.HANDOFF_TYPES["X"]` | |
 
+### N — Wall dive into navy streaks (7 → 8) — user brief 2026-12-09, replaces S
+| Property | EXIT 1604 | ENTRY 1605 |
+|---|---|---|
+| Frame content | clean, mostly navy #0B1F4B frame with soft horizontal light streaks (cyan, a few gold) drifting sideways, gentle dark vignette; frames 1601–1604 are all this frame | scene 8 opens from the same navy streak frame (streaks continue, then dissolve/iris into the cafeteria) |
+| Camera | 35 mm, flying forward-and-down (pitch −5°) through the left wall after an exponential ease-in (contact 1598); motion blur shutter 1.2 at peak; RGB split (lens dispersion ≤ 0.05) peaks ≈ 1596 and is 0 by 1599 | scene 8 defines its own start pose behind the veil (the streak frame hides it) |
+| Module | `scene_07_it.py` (`veil_navy_streaks` camera-space plane, properties `nv`/`st`; `EXIT_ANCHOR_N`); `_common.HANDOFF_TYPES["N"]` | scene 8 must reproduce the streak shader (copy `veil_material(…, "streak")` with the `st` value continuing from 1604) |
+
 ### H — Haze match (8 → 9)
-| Property | EXIT 1829 | ENTRY 1830 |
+| Property | EXIT 1844 | ENTRY 1845 |
 |---|---|---|
 | Frame content | steam volume fills the frame: uniform warm white haze (target luminance 0.85, 3200 K tint) | the dormitory's frosted ceiling-lamp diffuser glow filling the frame, same luminance and tint |
 | Camera | looking straight down, 35 mm, descending 0.06 m/frame | same |
@@ -245,120 +252,126 @@ User revision 2026-11-30 (replaces the first draft of the same day). Built by `b
 
 ---
 
-## Scene 7 — IT class (1350–1589, 8.0 s)
+## Scene 7 — IT & Programming Room (1350–1604, 8.5 s) — user brief 2026-12-09
 
-**ENTRY:** X at 1350 — from the darkness of the scene-6 vortex (see Transitions → X).
-**EXIT:** S at 1589.
-**Atmosphere** (`docs/design-language.md` → Room atmospheres): early afternoon, blinds down · dark, blue/violet LED accents, glossy surfaces, screens as key light · camera language: **orbit** · mood: tech, mystery.
+**ENTRY:** X at 1350 — the scene-6 vortex darkness; an iris opens on the dark room.
+**EXIT:** N at 1604 — wall dive into the navy streak frame.
+**Atmosphere** (`docs/design-language.md` → Room atmospheres): early afternoon, blinds down · deep navy #0B1F4B, off-white surfaces, sky-cyan #7DD3FC tech accents, gold #FFC93C warm accents (red/green only as tiny rack LEDs) · after power-up "calm focus": warm-white ceiling light + cool screen glow, shafts through the blind slats, fine dust, soft bloom, gentle vignette · camera language: **slow drift → yaw → dive** (3/4 view from the back; ≈ 3 % dolly) · mood: tech, focus.
+**Text (CLAUDE.md exception 2026-12-09):** only the smart-board code + output, the “</>” sign and the posters “Python”, “Web”, “AI”. No caption (user decision 2026-12-09). Code (JetBrains Mono, OFL):
+```
+maktab = "ZIYO YOG’DUSI"
+fanlar = ["Python", "Web", "AI"]
 
-| KF | Frame | In frame | Camera / lens | Light | Motion |
+for fan in fanlar:
+    print(f"{maktab}: {fan} ✓")
+```
+Output: `ZIYO YOG’DUSI: Python ✓` / `ZIYO YOG’DUSI: Web ✓` / `ZIYO YOG’DUSI: AI ✓` (verified by executing the code in `tools/s07_textures.py`).
+
+| KF | Frame (local) | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 7a | 1350 | Out of the darkness: rows of desks with monitors (all off) emerge | 24 → 35 mm, forward-and-down to desk height | Dark room (blinds down, thin daylight slits); blue/violet LED accents, glossy dark surfaces | Ease out of X speed |
-| 7b | 1390 | Monitors switch on in a wave down the rows; generic invented IDE/UI on the screens | 35 mm, slow orbit around the end of a row | Screens become the key light | Wave of power-on, 2-frame stagger |
-| 7c | 1450 | Close: keyboard keys depress by themselves in a typing rhythm; code appears on the screen | 85 mm, shallow DOF | Screen glow | Key travel with bottom-out and release |
-| 7d | 1510 | A small educational robot kit (generic) on a desk assembles: parts slide and click together, LEDs light up | 50 mm, orbit 30° | Screen + robot LEDs | Assemble with settles |
-| 7e | 1560–1589 | Tilt down → slab | → 24 mm, S | — | Ease into S |
+| 7a | 1350–1368 (0–18) | darkness → iris opens on the dark room: silhouettes, blind slits, rack LEDs + “</>” at 15 % | 35 mm, 3/4 from the back right toward the board | dark | slow forward drift starts |
+| 7b | 1368–1410 (18–60) | faulty LED driver: tiles flicker in seeded bursts 1372/1381/1392/1402 (≤ 45 % of final, < 3 bright pulses/s); spark + falling sparks at 1392 | same | flicker | — |
+| 7c | 1410–1428 (60–78) | relay CLUNK 1410 → tiles light front → back, overshoot ≈ 110 %, settle; LED strips, sign, rack LEDs live | one decaying jolt (≈ 5 px) | warm-gold ceiling | — |
+| 7d | 1422–1452 (72–102) | 13 monitors boot one by one (≈ 2 frames apart), cyan pools, keyboard backlights | same | screens | — |
+| 7e | 1446–1512 (96–162) | board wakes (gold edge) 1446; typing 1454–1492 (every character keyed); output panel 1495–1502 | same | board glow | — |
+| 7f | 1512–1560 (162–210) | the code melts: sag, stretch, drips (board sequence); 13 drops fall from the lower edge (1528–1554 exit), glowing puddle + ripples | same | puddle glow | — |
+| 7g | 1560–1578 (210–228) | yaw left 38° toward the rack and the sign, sliding left (parallax) | ease in-out | — | whip pan |
+| 7h | 1578–1604 (228–254) | exponential dive into the left wall, “</>” rushes past, RGB split, through into the navy streak frame (1601–1604 clean) | forward-and-down, pitch −5° | — | N |
 
-**Sound cues**
-- 1350 — glass pass whoosh tail, interior hush
-- 1390–1420 — power-on chirps cascade (one per monitor row, frames from the animation)
-- 1450–1500 — mechanical keyboard typing (sync to key presses)
-- 1510–1540 — plastic clicks as robot parts lock (≈5)
-- 1540 — robot "ready" chirp
-- 1565–1589 — downward whoosh
+Exact cue frames: `renders/_s07/events.json` → `docs/sound-cues.md` → Scene 7.
 
 ---
 
-## Scene 8 — Cafeteria, plov (1590–1829, 8.0 s)
+## Scene 8 — Cafeteria, plov (1605–1844, 8.0 s)
 
 **ENTRY:** S at 1590.
-**EXIT:** H at 1829 (into the steam).
-**Same building as scene 2:** the cafeteria's glass wall and interior come from `blender/scripts/kit_cafeteria.py` (`glass_wall()`, `interior()`, `materials()`), which scene 2 already shows from the courtyard (user, 2026-11-27: the cafeteria has a glass facade). Scene 8 builds the room from the same module, so the glass wall, frames, floor, tables, ceramics and pendant lamps match.
+**EXIT:** H at 1844 (into the steam).
+**Same building as scene 2:** the cafeteria's glass wall and interior come from `blender/scripts/kit_cafeteria.py` (`glass_wall()`, `interior()`, `materials()`), which scene 2 already shows from the courtyard (user, 2041-11-27: the cafeteria has a glass facade). Scene 8 builds the room from the same module, so the glass wall, frames, floor, tables, ceramics and pendant lamps match.
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): afternoon · warm golden light through a glass wall (≈ 3800–4200 K) · cream + terracotta, Uzbek blue-and-white ceramic accents (unbranded) · camera language: **top-down** bird's-eye glides, vertical descent into the steam · mood: home, hospitality.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 8a | 1590 | Top-down onto a clean, bright cafeteria: long tables, set places | 24 mm | Warm golden afternoon light through the glass wall; cream + terracotta, blue-and-white ceramics | Top-down glide along the tables |
-| 8b | 1640 | Large kazan on the serving counter, lid on | 50 mm, top-down glide over the counter onto the kazan | Golden key on the kazan | Lid lifts and slides aside; steam billows (volume) |
-| 8c | 1695 | Close on the plov: glossy rice, carrot strips, chickpeas, meat | 100 mm, shallow DOF, f/2 | Warm backlight through the steam | Steam drifts; slow rack focus |
-| 8d | 1740 | A plate on the table receives the plov: rice grains cascade and settle into a mound, garnish lands | 50 mm, slight top angle | Warm | GN drop-and-settle; small bounce of grains |
-| 8e | 1790–1829 | Camera rises over the kazan and descends straight down into the steam column until warm haze fills the frame | 35 mm, top-down | Steam lit warm 3200 K | Ease into H |
+| 8a | 1605 | Top-down onto a clean, bright cafeteria: long tables, set places | 24 mm | Warm golden afternoon light through the glass wall; cream + terracotta, blue-and-white ceramics | Top-down glide along the tables |
+| 8b | 1655 | Large kazan on the serving counter, lid on | 50 mm, top-down glide over the counter onto the kazan | Golden key on the kazan | Lid lifts and slides aside; steam billows (volume) |
+| 8c | 1710 | Close on the plov: glossy rice, carrot strips, chickpeas, meat | 100 mm, shallow DOF, f/2 | Warm backlight through the steam | Steam drifts; slow rack focus |
+| 8d | 1755 | A plate on the table receives the plov: rice grains cascade and settle into a mound, garnish lands | 50 mm, slight top angle | Warm | GN drop-and-settle; small bounce of grains |
+| 8e | 1805–1844 | Camera rises over the kazan and descends straight down into the steam column until warm haze fills the frame | 35 mm, top-down | Steam lit warm 3200 K | Ease into H |
 
 **Sound cues**
-- 1590 — soft cafeteria room tone (no voices)
-- 1640 — heavy metal lid lift; 1655 — lid set down clank
-- 1640 — steam hiss swell
-- 1740–1760 — rice pour / grain cascade
-- 1762 — plate settle tap
-- 1800–1829 — steam hiss rising into a soft airy whoosh
+- 1605 — soft cafeteria room tone (no voices)
+- 1655 — heavy metal lid lift; 1670 — lid set down clank
+- 1655 — steam hiss swell
+- 1755–1775 — rice pour / grain cascade
+- 1777 — plate settle tap
+- 1815–1844 — steam hiss rising into a soft airy whoosh
 
 ---
 
-## Scene 9 — Dormitory (1830–2039, 7.0 s)
+## Scene 9 — Dormitory (1845–2054, 7.0 s)
 
-**ENTRY:** H at 1830 (warm haze resolves into the frosted ceiling-lamp glow).
-**EXIT:** S at 2039 → handed to Remotion as the first frame of scene 10.
+**ENTRY:** H at 1845 (warm haze resolves into the frosted ceiling-lamp glow).
+**EXIT:** S at 2054 → handed to Remotion as the first frame of scene 10.
 **Atmosphere** (`docs/design-language.md` → Room atmospheres): evening · warm lamps (≈ 2700–2900 K), deep blue window light · muted sage + beige, soft textiles · camera language: **slow lateral slide**, gentle drift · mood: cozy, safe.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 9a | 1830 | Lamp glow pulls into focus; the camera descends past the lamp; the tidy dorm room below: beds, desks, wardrobes | 35 mm, top-down → tilt to horizontal | Evening, warm 2800 K lamps, deep blue window light | Ease out of H |
-| 9b | 1870 | A folded blanket on a bed unfolds and settles across the mattress | 35 mm | Warm lamps | Cloth sim: lift, unfold, drape, settle |
-| 9c | 1930 | Pillow drops lightly into place; bedside lamp clicks on | 50 mm, shallow DOF | Lamp key turns on | Pillow compression is physical (shape key), no cartoon squash |
-| 9d | 1980 | Window: curtains close gently; night sky outside | 35 mm, slow lateral slide to the window | Moonlight cool rim + warm interior | Curtain cloth |
-| 9e | 2015–2039 | Tilt down → slab | → 24 mm, S | — | Ease into S |
+| 9a | 1845 | Lamp glow pulls into focus; the camera descends past the lamp; the tidy dorm room below: beds, desks, wardrobes | 35 mm, top-down → tilt to horizontal | Evening, warm 2800 K lamps, deep blue window light | Ease out of H |
+| 9b | 1885 | A folded blanket on a bed unfolds and settles across the mattress | 35 mm | Warm lamps | Cloth sim: lift, unfold, drape, settle |
+| 9c | 1945 | Pillow drops lightly into place; bedside lamp clicks on | 50 mm, shallow DOF | Lamp key turns on | Pillow compression is physical (shape key), no cartoon squash |
+| 9d | 1995 | Window: curtains close gently; night sky outside | 35 mm, slow lateral slide to the window | Moonlight cool rim + warm interior | Curtain cloth |
+| 9e | 2030–2054 | Tilt down → slab | → 24 mm, S | — | Ease into S |
 
 **Sound cues**
-- 1830 — warm low pad swell (music)
-- 1870 — blanket fabric whoosh; 1900 — soft settle
-- 1930 — pillow soft thump; 1942 — lamp switch click
-- 1980 — curtain rings slide
-- 2020–2039 — deep downward whoosh (bigger, builds into the rewind)
+- 1845 — warm low pad swell (music)
+- 1885 — blanket fabric whoosh; 1915 — soft settle
+- 1945 — pillow soft thump; 1957 — lamp switch click
+- 1995 — curtain rings slide
+- 2035–2054 — deep downward whoosh (bigger, builds into the rewind)
 
 ---
 
-## Scene 10 — Rewind (2040–2159, 4.0 s) — Remotion
+## Scene 10 — Rewind (2055–2174, 4.0 s) — Remotion
 
-Pending decision Q1 in `docs/production-plan.md`. Proposal below. Shortened 5 → 4 s on 2026-11-28 (user: the second goes to scene 4).
+Pending decision Q1 in `docs/production-plan.md`. Proposal below. Shortened 5 → 4 s on 2041-11-28 (user: the second goes to scene 4).
 
-**ENTRY:** 2040 = slab frame identical to the scene 9 exit (Remotion shows the rendered S frame).
-**EXIT:** 2159 = scene 1's first frame (website glow), shrinking to a point of light at the centre of scene 11's wordmark (transition L).
+**ENTRY:** 2055 = slab frame identical to the scene 9 exit (Remotion shows the rendered S frame).
+**EXIT:** 2174 = scene 1's first frame (website glow), shrinking to a point of light at the centre of scene 11's wordmark (transition L).
 
 | KF | Frame | In frame | Motion |
 |---|---|---|---|
-| 10a | 2040 | Slab frame (from the scene 9 exit) | Transition P: the frame shrinks into one cell of a vertical film strip |
-| 10b | 2064 | The full strip: scenes 1–9 as stacked frames with thin separators, each playing its footage in reverse | The strip scrolls **upward** past a fixed camera (the camera never goes up), accelerating |
-| 10c | 2112 | Strip at peak speed; motion-blurred frames | Speed-ramp peak |
-| 10d | 2144 | The strip decelerates and stops on scene 1's frame (monitor glow) | Ease out |
-| 10e | 2159 | Scene 1's frame shrinks to a point of light | Transition L |
+| 10a | 2055 | Slab frame (from the scene 9 exit) | Transition P: the frame shrinks into one cell of a vertical film strip |
+| 10b | 2079 | The full strip: scenes 1–9 as stacked frames with thin separators, each playing its footage in reverse | The strip scrolls **upward** past a fixed camera (the camera never goes up), accelerating |
+| 10c | 2127 | Strip at peak speed; motion-blurred frames | Speed-ramp peak |
+| 10d | 2159 | The strip decelerates and stops on scene 1's frame (monitor glow) | Ease out |
+| 10e | 2174 | Scene 1's frame shrinks to a point of light | Transition L |
 
 **Sound cues**
-- 2040 — tape/vinyl rewind "zip" start, pitch rising to 2112
-- 2112 — music build peak
-- 2144 — brake/stop thud
-- 2152–2159 — reverse-reverb swell into the reveal
+- 2055 — tape/vinyl rewind "zip" start, pitch rising to 2127
+- 2127 — music build peak
+- 2159 — brake/stop thud
+- 2167–2174 — reverse-reverb swell into the reveal
 
 ---
 
-## Scene 11 — Brand reveal (2160–2339, 6.0 s)
+## Scene 11 — Brand reveal (2175–2354, 6.0 s)
 
-**ENTRY:** L at 2160 — point of light at the frame centre (matches 10e).
-**EXIT:** 2339 — final frame, wordmark held; fade to black 2325–2339.
+**ENTRY:** L at 2175 — point of light at the frame centre (matches 10e).
+**EXIT:** 2354 — final frame, wordmark held; fade to black 2340–2339.
 
 Built as a Blender light/background plate + the wordmark composited in Remotion. **No symbol or emblem.** An optional logo slot (`src/brand.ts` → `logoFile`, currently `null`) sits above the wordmark; when it is empty, the wordmark is centred and the layout is complete without it.
 
 | KF | Frame | In frame | Camera / lens | Light | Motion |
 |---|---|---|---|---|---|
-| 11a | 2160 | Point of light on a deep dark background | 50 mm, locked | Single warm light | The light blooms into a soft horizontal glow |
-| 11b | 2190 | The wordmark **ZIYO YOG’DUSI** (U+2019, font verified) resolves out of the glow, letters stepping in left → right | Locked, very slow push-in (scale 1.00 → 1.03) | Warm key + soft rim | Per-letter opacity/tracking ease-in, no bounce |
-| 11c | 2240 | Full wordmark; a light sweep passes across the letters | Locked | Light sweep | Sweep ease-in-out |
-| 11d | 2290 | Hold | Locked | — | Still |
-| 11e | 2325–2339 | Fade to black | — | — | — |
+| 11a | 2175 | Point of light on a deep dark background | 50 mm, locked | Single warm light | The light blooms into a soft horizontal glow |
+| 11b | 2205 | The wordmark **ZIYO YOG’DUSI** (U+2034, font verified) resolves out of the glow, letters stepping in left → right | Locked, very slow push-in (scale 1.00 → 1.03) | Warm key + soft rim | Per-letter opacity/tracking ease-in, no bounce |
+| 11c | 2255 | Full wordmark; a light sweep passes across the letters | Locked | Light sweep | Sweep ease-in-out |
+| 11d | 2305 | Hold | Locked | — | Still |
+| 11e | 2340–2354 | Fade to black | — | — | — |
 
-If a logo is added later: it fades/scales in above the wordmark at 2190–2220 and the wordmark follows at 2220; all frame numbers stay inside this scene.
+If a logo is added later: it fades/scales in above the wordmark at 2205–2235 and the wordmark follows at 2235; all frame numbers stay inside this scene.
 
 **Sound cues**
-- 2160 — soft shimmer
-- 2190–2230 — subtle airy "letter" ticks (one per letter group)
-- 2240 — brand chime (final musical accent)
-- 2339 — music end (tail cut/fade to fit)
+- 2175 — soft shimmer
+- 2205–2245 — subtle airy "letter" ticks (one per letter group)
+- 2255 — brand chime (final musical accent)
+- 2354 — music end (tail cut/fade to fit)

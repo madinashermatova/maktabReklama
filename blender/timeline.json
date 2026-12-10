@@ -1,7 +1,7 @@
 {
   "_comment": "GENERATED from src/timeline.ts by scripts/export-timeline.mjs — do not edit by hand.",
   "fps": 30,
-  "totalFrames": 2340,
+  "totalFrames": 2355,
   "baseWidth": 1920,
   "baseHeight": 1080,
   "previewPercentage": 50,
@@ -84,60 +84,60 @@
       "id": "s07_it",
       "name": "IT class",
       "from": 1350,
-      "end": 1589,
-      "durationInFrames": 240,
+      "end": 1604,
+      "durationInFrames": 255,
       "source": "blender",
       "framesDir": "renders/s07_it",
       "blendFrom": 1350,
-      "blendEnd": 1589
+      "blendEnd": 1604
     },
     {
       "index": 8,
       "id": "s08_cafeteria",
       "name": "Cafeteria — plov",
-      "from": 1590,
-      "end": 1829,
+      "from": 1605,
+      "end": 1844,
       "durationInFrames": 240,
       "source": "blender",
       "framesDir": "renders/s08_cafeteria",
-      "blendFrom": 1590,
-      "blendEnd": 1829
+      "blendFrom": 1605,
+      "blendEnd": 1844
     },
     {
       "index": 9,
       "id": "s09_dormitory",
       "name": "Dormitory",
-      "from": 1830,
-      "end": 2039,
+      "from": 1845,
+      "end": 2054,
       "durationInFrames": 210,
       "source": "blender",
       "framesDir": "renders/s09_dormitory",
-      "blendFrom": 1830,
-      "blendEnd": 2039
+      "blendFrom": 1845,
+      "blendEnd": 2054
     },
     {
       "index": 10,
       "id": "s10_rewind",
       "name": "Rewind",
-      "from": 2040,
-      "end": 2159,
+      "from": 2055,
+      "end": 2174,
       "durationInFrames": 120,
       "source": "remotion",
       "framesDir": "renders/s10_rewind",
-      "blendFrom": 2040,
-      "blendEnd": 2159
+      "blendFrom": 2055,
+      "blendEnd": 2174
     },
     {
       "index": 11,
       "id": "s11_brand",
       "name": "Brand reveal",
-      "from": 2160,
-      "end": 2339,
+      "from": 2175,
+      "end": 2354,
       "durationInFrames": 180,
       "source": "blender",
       "framesDir": "renders/s11_brand",
-      "blendFrom": 2160,
-      "blendEnd": 2339
+      "blendFrom": 2175,
+      "blendEnd": 2354
     }
   ],
   "s02": {
