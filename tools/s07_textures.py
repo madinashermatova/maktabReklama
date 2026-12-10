@@ -1,26 +1,37 @@
 """Scene 7 textures (IT & programming room) → assets/textures/s07/ and blender/cache/s07/board/
 
-    tools/py.sh tools/s07_textures.py [--static-only]
+    tools/py.sh tools/s07_textures.py [--static-only] [--frames A..B]
 
 Text in scene 7 is a user decision (2026-12-09, CLAUDE.md exception): the smart-board code + output below, the
-"</>" sign (3D text in the .blend), and the poster words "Python", "Web", "AI". Nothing else carries words: the
-monitor UIs are abstract coloured syntax bars, the editor chrome has no labels, the clock has no numerals.
+"</>" sign (3D text in the .blend), and the poster words "Python", "Web", "AI"; since the revision of 2026-12-10 (user)
+also the two status chips "AI" and "Python" on the board. Nothing else carries words: the monitor UIs are abstract
+coloured syntax bars, the AI interface is drawn shapes only, the clock has no numerals.
 
 Static (assets/textures/s07/, committed):
-  monitor_ui_0..3.png   dark code-editor UI with abstract coloured syntax lines (no words), 16:9
-  poster_python.png     flat-vector terminal icon + "Python" (Montserrat Bold), 2:3, navy
-  poster_web_ai.png     globe icon + "Web", node-network icon + "AI", 2:3, navy
-  puddle.png            glowing "liquid code" puddle (RGBA): swirls in syntax colours + a few melted character fragments
+  monitor_ui_0..3.png    dark code-editor UI with abstract coloured syntax lines (no words), 16:9
+  poster_python.png      flat-vector terminal icon + "Python" (Montserrat Bold), 2:3, navy
+  poster_web_ai.png      globe icon + "Web", node-network icon + "AI", 2:3, navy
+  board_halo.png         soft glow spill around the board on the wall (RGBA)
 
-Sequence (blender/cache/s07/board/####.png, git-ignored, film frames BOARD_F0..MELT_F1, RGBA 1920×1080):
-  editor appears, the code is typed character by character (blinking cursor), the output panel slides up,
-  then everything melts like butter (sag + drips + goo threshold + glossy highlight). Drips that leave the lower
-  edge are written to blender/cache/s07/board/drops.json so the .blend continues them as 3D drops.
-  Timing of every typed character → blender/cache/s07/board/typing.json (keyboard clicks, sound cues).
+Sequences (blender/cache/s07/board/, git-ignored; film frames):
+  ####.png        BOARD_F0..SEQ_F1, RGB 1920×1080: the smart board as a glowing AI screen behind the code (glass gradient
+                  navy edges → blue-cyan centre, grid + soft scanlines, a slow shimmer, cyan edge light, orb, neural-network
+                  graph, waveform, thinking dots, chips, bars). No code: the code is the skin below.
+  skin/####.png   BOARD_F0..SKIN_F1 (= MELT_F0), RGBA 4096×2304: the "code skin" (revision v3, user 2026-12-10) —
+                  deep navy #0A1630 code + output panels with crisp syntax-coloured JetBrains Mono text (typed, the
+                  output panel slides up). It sits on its own dense mesh in front of the glass; the .blend melts THAT
+                  mesh (soften → slump and slide with folds and a rolling bulge → overflow in thick ropes and blobs).
+  skin/skin_soft.png  the same final skin, softened (glyphs swollen, rounded and smeared downward) for the melt.
+  melt.json       layout in metres + melt phases + the rope / wall-slide plan (shared with scene_07_it.py).
+  typing.json     every typed character's frame (keyboard clicks, sound cues).
+  assets/textures/s07/puddle_fragments.png  a few still-readable melted code fragments for the puddle surface.
+  assets/textures/s07/circuit_traces.png    thin PCB traces for the acoustic panels of the front wall (cyan glow).
 """
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import math
 import random
@@ -29,11 +40,12 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
+from scipy.ndimage import gaussian_filter, map_coordinates, maximum_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "textures" / "s07"
 SEQ = ROOT / "blender" / "cache" / "s07" / "board"
+SKIN = SEQ / "skin"
 OUT.mkdir(parents=True, exist_ok=True)
 SEQ.mkdir(parents=True, exist_ok=True)
 FONT_MONO = ROOT / "assets" / "fonts" / "jetbrainsmono" / "JetBrainsMonoNL-Medium.ttf"  # SIL OFL 1.1
@@ -42,26 +54,34 @@ FONT_SANS = ROOT / "assets" / "fonts" / "montserrat-var" / "Montserrat.ttf"  # S
 TIMELINE = json.loads((ROOT / "blender" / "timeline.json").read_text(encoding="utf-8"))
 S07 = next(s for s in TIMELINE["scenes"] if s["id"] == "s07_it")
 F0 = S07["from"]  # 1350
+SEQ_F1 = S07["end"]  # 1604: the AI screen keeps living through the turn and the dive
 
 # --------------------------------------------------------------------------- beats (film frames; local = f − F0)
 BOARD_WAKE = F0 + 96  # 1446 gold edge glow (shader in the .blend)
-BOARD_F0 = F0 + 98  # first frame of the board sequence: editor fades in
+BOARD_F0 = F0 + 98  # 1448 first frame of the board sequence: the AI screen boots
 TYPE_F0 = F0 + 104  # first character
 TYPE_F1 = F0 + 142  # last character typed by here
 OUT_F0 = F0 + 145  # output panel slides up
 OUT_F1 = F0 + 152  # … in place; "ting"
-MELT_F0 = F0 + 162  # 1512
-MELT_F1 = F0 + 210  # 1560
+MELT_F0 = F0 + 156  # 1506 (revision v3: 4 more frames from the hold before the melt; the turn is unchanged)
+SOFT_F1 = MELT_F0 + 10  # 1516  phase 1 soften ≈ 0.35 s
+SLUMP_F1 = SOFT_F1 + 34  # 1550  phase 2 slump and slide ≈ 1.1 s (slow start: heavy)
+MELT_F1 = SLUMP_F1 + 13  # 1563  phase 3 overflow and drop (the ropes start during the slump; the turn starts at 1560)
 W, H = 1920, 1080
+
+# Physical board (must match scene_07_it.py: BOARD_W 3.1 m, bezel lip 0.035 m, board bottom edge 1.0 m above the floor)
+BOARD_W_M, LIP_M, BOARD_Z0_M = 3.1, 0.035, 1.0
 
 NAVY = (11, 31, 75)  # #0B1F4B
 CYAN = (125, 211, 252)  # #7DD3FC
 GOLD = (255, 201, 60)  # #FFC93C
-WHITE = (236, 242, 250)
-PUNCT = (169, 183, 208)
-MUTED = (91, 107, 140)  # comments / line numbers: muted blue-grey
+WHITE = (234, 242, 255)  # #EAF2FF names + punctuation
+PUNCT = WHITE
+MUTED = (91, 107, 140)  # line numbers: muted blue-grey
+CYANf = np.array(CYAN, np.float32) / 255
+GOLDf = np.array(GOLD, np.float32) / 255
 
-BRAND = "ZIYO YOG’DUSI"  # CLAUDE.md → BRAND (U+2019), user decision 2026-12-09 (replaces the brief's ASCII spelling)
+BRAND = "ZIYO YOG’DUSI"  # CLAUDE.md → BRAND (U+2019), user decision 2026-12-09, confirmed 2026-12-10
 K, S_, N, P_ = GOLD, CYAN, WHITE, PUNCT
 CODE_TOKENS = [
     [("maktab", N), (" = ", P_), (f'"{BRAND}"', S_)],
@@ -77,15 +97,11 @@ assert CODE == (f'maktab = "{BRAND}"\nfanlar = ["Python", "Web", "AI"]\n\nfor fa
 OUTPUT = [f"{BRAND}: {x} ✓" for x in ("Python", "Web", "AI")]
 # The code really produces the output (checked here, not just claimed).
 _ns: dict = {}
-import contextlib  # noqa: E402
-import io  # noqa: E402
-
 _buf = io.StringIO()
 with contextlib.redirect_stdout(_buf):
     exec(compile(CODE, "<board>", "exec"), _ns)  # noqa: S102 — our own constant, verifies the shown output
 assert _buf.getvalue().splitlines() == OUTPUT, _buf.getvalue()
-
-rnd = random.Random(7)
+CHIPS = ("AI", "Python")  # status chips (user, 2026-12-10)
 
 
 def font(path, size):
@@ -99,6 +115,15 @@ def lerp(a, b, t):
 def ss(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3 - 2 * t)
+
+
+def ssv(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def clamp01(t):
+    return 0.0 if t < 0 else 1.0 if t > 1 else t
 
 
 # --------------------------------------------------------------------------- static: monitor UIs (abstract, no words)
@@ -147,7 +172,6 @@ def monitor_ui(seed):
 
 
 def poster_bg(w, h):
-    im = Image.new("RGB", (w, h), NAVY)
     px = np.zeros((h, w, 3), np.float32)
     yy = np.linspace(0, 1, h)[:, None]
     for i, (a, b) in enumerate(zip((11, 31, 75), (22, 52, 110))):
@@ -203,62 +227,50 @@ def poster_web_ai():
     im.save(OUT / "poster_web_ai.png")
 
 
-# --------------------------------------------------------------------------- static: puddle
+def board_halo():
+    """Glow spill on the wall around the board: 1.9 × the board size, zero inside the board, soft falloff outside."""
+    w, h = 1024, 576
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    # board occupies the central 1/1.9 of the card
+    bx, by = w / 1.9 / 2, h / 1.9 / 2
+    dx = np.maximum(np.abs(xx - w / 2) - bx, 0)
+    dy = np.maximum(np.abs(yy - h / 2) - by, 0)
+    d = np.hypot(dx, dy) / (h * 0.22)
+    a = np.exp(-d * 2.4) * (1 - ssv(0.85, 1.0, np.maximum(np.abs(xx - w / 2) / (w / 2), np.abs(yy - h / 2) / (h / 2))))
+    rgb = np.ones((h, w, 3), np.float32) * np.array([0.42, 0.72, 1.0], np.float32)
+    out = np.dstack([rgb, a])
+    Image.fromarray((out * 255).clip(0, 255).astype(np.uint8), "RGBA").save(OUT / "board_halo.png")
 
 
-def puddle():
-    s = 1024
-    r = random.Random(77)
-    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32) / s - 0.5
-    rad = np.hypot(xx * 1.0, yy * 1.35)
-    ang = np.arctan2(yy, xx)
-    edge = 0.40 + 0.035 * np.sin(ang * 5 + 1.3) + 0.02 * np.sin(ang * 11 + 0.4)
-    alpha = np.clip((edge - rad) / 0.025, 0, 1)
-    base = np.zeros((s, s, 3), np.float32)
-    noise = gaussian_filter(np.random.default_rng(5).random((s, s)).astype(np.float32), 22)
-    noise = (noise - noise.min()) / (noise.max() - noise.min())
-    swirl = np.sin(ang * 2 + rad * 14 + noise * 4)
-    t = np.clip((swirl - 0.35) / 0.65, 0, 1) ** 1.5  # thin flowing bands of colour on deep glossy navy
-    mixc = np.clip((noise - 0.4) / 0.2, 0, 1)
-    for i in range(3):
-        c_cyan, c_gold, c_navy = CYAN[i] / 255, GOLD[i] / 255, NAVY[i] / 255 * 1.4
-        band = c_gold * (1 - mixc) + c_cyan * mixc
-        base[..., i] = c_navy * (1 - t) + band * t
-    im = Image.fromarray((np.dstack([base, alpha]) * 255).clip(0, 255).astype(np.uint8), "RGBA")
-    d = ImageDraw.Draw(im)
-    f = font(FONT_MONO_B, 96)
-    for txt, col, (x, y), rot in (("fan", WHITE, (330, 420), -12), ("✓", CYAN, (600, 520), 8), ("AI", GOLD, (600, 660), 12),
-                                  ("{", GOLD, (640, 380), -20), ("Web", CYAN, (280, 560), 18)):
-        layer = Image.new("RGBA", (300, 160), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).text((20, 20), txt, font=f, fill=col + (235,))
-        a = np.asarray(layer).astype(np.float32)  # melted: stretched downward
-        stretch = np.repeat(np.arange(160)[:, None], 300, 1)
-        src = (stretch / (1 + 0.25 * np.sin(np.arange(300)[None, :] / 23.0) ** 2)).astype(int).clip(0, 159)
-        a = a[src, np.arange(300)[None, :]]
-        layer = Image.fromarray(a.astype(np.uint8), "RGBA").rotate(rot, resample=Image.BICUBIC, expand=True)
-        im.alpha_composite(layer, (x - layer.width // 2 + 150, y - layer.height // 2 + 40))
-    out = np.asarray(im).astype(np.float32)
-    out[..., 3] = np.minimum(out[..., 3], alpha * 255)
-    Image.fromarray(out.astype(np.uint8), "RGBA").save(OUT / "puddle.png")
-    _ = r
+
+def premul_arrays(img: Image.Image):
+    a = np.asarray(img).astype(np.float32) / 255
+    return a[..., 3].copy(), a[..., :3] * a[..., 3:4]
 
 
-# --------------------------------------------------------------------------- the board sequence
-
-FS = 60  # code font size (px on the 1920-wide board) → ≈ 36 px per character at 1080p full board width
-LH = 88
-X0, Y0 = 170, 120  # code origin (after the gutter)
-OFS = 60  # output font size
-OLH = 84
-OUT_TOP = 640  # output panel top when in place
+# --------------------------------------------------------------------------- layout of the board (coordinates on the 1920-wide board canvas)
+# Revision v3 (user, 2026-12-10): larger, crisper code (each code line ≥ 3.5 % of the 1080p frame height), a deep navy
+# #0A1630 panel behind the text, syntax colours keywords gold / strings cyan / names + punctuation near-white /
+# line numbers muted blue-grey. The code + output panels are no longer painted into the board: they are a separate
+# 4096 px "code skin" texture on its own mesh in front of the glass (it melts in 3D, scene_07_it.py).
+FS = 62  # code font size (px on the 1920-wide board) → line pitch 92 px ≈ 3.7 % of the frame height at 1080p
+LH = 92
+X0, Y0 = 128, 110  # code origin (after the gutter)
+OFS = 58  # output font size
+OLH = 82
+CODE_PANEL = (52, 60, 1340, 568)
+OUT_TOP = 600  # output panel top when in place
+OUT_PANEL_BOTTOM = 1010
+PANEL_RGB = (10, 22, 48)  # #0A1630
+PANEL_RIM = (38, 74, 128)
+SW, SH = 4096, 2304  # code-skin texture (the whole board, 16:9)
+S = SW / W
 
 
 def schedule():
     """Frame (float) each character of CODE appears; auto-indent appears with the newline. Seeded human rhythm."""
     r = random.Random(71)
-    typed = []  # (char index in CODE, frame)
     chars = [(i, c) for i, c in enumerate(CODE)]
-    # Count keystrokes (no keystroke for auto-indent spaces at the start of line 5).
     auto = set()
     line_start = 0
     for li, line in enumerate(CODE.split("\n")):
@@ -267,7 +279,6 @@ def schedule():
                 auto.add(line_start + j)
         line_start += len(line) + 1
     keys = [i for i, c in chars if i not in auto]
-    n = len(keys)
     span = TYPE_F1 - TYPE_F0
     w = []
     for i in keys:
@@ -286,42 +297,31 @@ def schedule():
 
 
 TIMES, KEYS = schedule()
-
-
-def draw_editor(d, appear):
-    """Editor chrome on the board (no labels): background, gutter, title strip, minimap."""
-    a = int(255 * appear)
-    d.rectangle((0, 0, W, H), fill=(10, 18, 40, a))
-    d.rectangle((0, 0, W, 56), fill=(18, 30, 62, a))
-    for k in range(3):
-        d.ellipse((28 + 34 * k, 18, 48 + 34 * k, 38), fill=(70, 84, 112, a))
-    d.rectangle((0, 56, 120, H), fill=(13, 23, 50, a))
-    d.rectangle((W - 150, 56, W - 146, H), fill=(22, 36, 70, a))
-    for k in range(5):
-        d.rectangle((W - 130, 90 + 14 * k, W - 130 + (60, 90, 0, 50, 85)[k], 98 + 14 * k), fill=(40, 58, 100, a))
+_fm = font(FONT_MONO, round(FS * S))
+assert X0 * S + max(len(l) for l in CODE.split("\n")) * _fm.getlength("M") <= (CODE_PANEL[2] - 24) * S, "code line too long"
 
 
 def text_layer(f, cursor=True):
-    """RGBA of the code (+ output panel text) at frame f, and the output panel background separately."""
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    """RGBA (4096 px) of the code at frame f (line numbers in the gutter, blinking cursor)."""
+    im = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    fm = font(FONT_MONO, FS)
+    fm = _fm
     adv = fm.getlength("M")
-    ln_font = font(FONT_MONO, 40)
+    ln_font = font(FONT_MONO, round(36 * S))
     idx = 0
     last = None
     for li, line in enumerate(CODE_TOKENS):
-        y = Y0 + li * LH
+        y = (Y0 + li * LH) * S
         line_vis = any(TIMES.get(idx + j, 1e9) <= f for j in range(max(1, sum(len(t) for t, _ in line)))) or (li == 0) or \
             TIMES.get(idx - 1, 1e9) <= f
-        if line_vis:
+        if line_vis and f >= TYPE_F0 - 1:
             num = str(li + 1)
-            d.text((96 - ln_font.getlength(num), y + 12), num, font=ln_font, fill=MUTED + (255,))
+            d.text((104 * S - ln_font.getlength(num), y + 14 * S), num, font=ln_font, fill=MUTED + (255,))
         col = 0
         for tok, colr in line:
             for c in tok:
                 if TIMES[idx] <= f:
-                    d.text((X0 + col * adv, y), c, font=fm, fill=colr + (255,))
+                    d.text((X0 * S + col * adv, y), c, font=fm, fill=colr + (255,))
                     last = (li, col + 1)
                 idx += 1
                 col += 1
@@ -330,181 +330,403 @@ def text_layer(f, cursor=True):
         if idx < len(CODE) and TIMES[idx] <= f:  # the newline itself
             last = (li + 1, 0)
         idx += 1
-    if cursor and last is not None:
+    if cursor and last is not None and f >= TYPE_F0 - 3:
         typing = TYPE_F0 <= f <= TYPE_F1 + 2
         on = typing or (int(f) // 8) % 2 == 0
         if on:
             li, col = last
-            x = X0 + col * adv
-            y = Y0 + li * LH
-            d.rectangle((x + 2, y + 6, x + 8, y + 70), fill=WHITE + (255,))
+            x = X0 * S + col * adv
+            y = (Y0 + li * LH) * S
+            d.rectangle((x + 2 * S, y + 8 * S, x + 8 * S, y + 74 * S), fill=WHITE + (255,))
     return im
 
 
-def output_panel(f):
-    """(panel background RGBA, panel text RGBA) — slides up OUT_F0 → OUT_F1, lines appear one after another."""
-    bg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+def out_top(f):
     if f < OUT_F0:
-        return bg, tx
+        return None
     u = ss((f - OUT_F0) / (OUT_F1 - OUT_F0))
-    top = int(H + (OUT_TOP - H) * (1 - (1 - u) ** 3))
-    d = ImageDraw.Draw(bg)
-    d.rectangle((0, top, W - 150, H), fill=(16, 28, 58, 255))
-    d.rectangle((0, top, W - 150, top + 5), fill=CYAN + (255,))
-    d.text((40, top + 34), ">", font=font(FONT_MONO_B, 48), fill=GOLD + (255,))  # prompt glyph (no words)
-    fo = font(FONT_MONO, OFS)
+    return int(H + (OUT_TOP - H) * (1 - (1 - u) ** 3))
+
+
+def output_text(f):
+    tx = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    top = out_top(f)
+    if top is None:
+        return tx
     dt = ImageDraw.Draw(tx)
+    dt.text((84 * S, (top + 26) * S), ">", font=font(FONT_MONO_B, round(44 * S)), fill=GOLD + (255,))  # prompt glyph (no words)
+    fo = font(FONT_MONO, round(OFS * S))
     for k, line in enumerate(OUTPUT):
         if f >= OUT_F0 + 3 + 2 * k:
-            y = top + 100 + k * OLH
+            y = (top + 92 + k * OLH) * S
             head, tick = line[:-1], line[-1]
-            dt.text((X0, y), head, font=fo, fill=WHITE + (255,))
-            dt.text((X0 + fo.getlength(head), y), tick, font=fo, fill=CYAN + (255,))
-    return bg, tx
+            dt.text((X0 * S, y), head, font=fo, fill=WHITE + (255,))
+            dt.text((X0 * S + fo.getlength(head), y), tick, font=fo, fill=CYAN + (255,))
+    return tx
 
 
-def noise1d(n, scale, seed):
-    g = np.random.default_rng(seed).random(n + 2 * scale).astype(np.float32)
-    g = gaussian_filter1d(g, scale / 2.5)[scale:-scale]
-    return (g - g.min()) / (g.max() - g.min() + 1e-6)
+def panels(f):
+    """Panel coverage (L, 4096 px): the code panel fades in with the boot, the output panel slides up from below."""
+    k = f - BOARD_F0
+    a = ss((k - 3) / 5.0)
+    im = Image.new("L", (SW, SH), 0)
+    d = ImageDraw.Draw(im)
+    if a > 0:
+        d.rounded_rectangle(tuple(v * S for v in CODE_PANEL), 26 * S, fill=int(255 * a))
+    top = out_top(f)
+    if top is not None:
+        d.rounded_rectangle((CODE_PANEL[0] * S, top * S, CODE_PANEL[2] * S, max(top + 10, OUT_PANEL_BOTTOM) * S), 26 * S, fill=255)
+    return np.asarray(im).astype(np.float32) / 255, top
 
 
-SAG = noise1d(W, 90, 3)
-DRIPS = []
-_r = random.Random(73)
+def skin_rgba(f, cursor=True, soft=False):
+    """The code skin: deep navy panels + crisp syntax-coloured text (straight alpha, RGBA float, 4096 × 2304)."""
+    pa, top = panels(f)
+    txt = text_layer(f, cursor=cursor)
+    txt.alpha_composite(output_text(f))
+    ta, tc = premul_arrays(txt)
+    if soft:  # softened butter: glyphs swell (dilate), round off and smear downward a little
+        ta = maximum_filter(ta, size=5)
+        tc = np.stack([maximum_filter(tc[..., i], size=5) for i in range(3)], -1)
+        ta = gaussian_filter(ta, (9, 4))
+        tc = np.stack([gaussian_filter(tc[..., i], (9, 4)) for i in range(3)], -1)
+        pa = gaussian_filter(pa, 5)
+    ta = np.minimum(ta, 1.0) * (pa > 0.02)
+    # rim: a slightly lighter navy edge line, lit from above (gives the panel a body)
+    inner = gaussian_filter(pa, 3 * S)
+    rim = np.clip(pa - inner, 0, 1) * 2.2
+    base = np.array(PANEL_RGB, np.float32) / 255
+    col = base[None, None, :] * (1 - rim[..., None]) + (np.array(PANEL_RIM, np.float32) / 255)[None, None, :] * rim[..., None]
+    tstraight = tc / np.maximum(ta[..., None], 1e-4)
+    col = col * (1 - ta[..., None]) + np.clip(tstraight, 0, 1) * ta[..., None]
+    return np.dstack([col, pa])
 
 
-def _ink_columns(img):
-    a = np.asarray(img)[..., 3].astype(np.float32)
-    return a.sum(0)
+def save_rgba(arr, path):
+    Image.fromarray((arr * 255 + 0.5).clip(0, 255).astype(np.uint8), "RGBA").save(path, compress_level=4)
 
 
-def melt(src: np.ndarray, f: float):
-    """src: premultiplied float RGBA (H, W, 4) of the text. Returns the melted RGBA (premultiplied)."""
-    m = (f - MELT_F0) / (MELT_F1 - MELT_F0)
-    if m <= 0:
-        return src
-    m = min(1.0, m)
-    e = m * m
-    # 1) sag + stretch: every column slides down by its own amount (smooth noise), lower parts a little more;
-    #    content near the lower edge moves less (it pools on the bezel instead of vanishing).
-    yy = np.arange(H, dtype=np.float32)[:, None]
-    Bx = (e * H * 0.24 * (0.35 + 0.65 * SAG))[None, :]
-    near_edge = np.clip((H - yy) / 380.0, 0.25, 1.0)
-    shift = Bx * (0.75 + 0.35 * yy / H) * near_edge
-    ysrc = np.clip(yy - shift, 0, H - 1)
-    y0 = np.floor(ysrc).astype(np.int32)
-    y1 = np.minimum(y0 + 1, H - 1)
-    fy = (ysrc - y0)[..., None]
-    xi = np.arange(W)[None, :]
-    warped = src[y0, xi] * (1 - fy) + src[y1, xi] * fy
-    warped[yy < shift] = 0.0
-    # 2) droop: the bottoms of the glyphs hang down a little (short smear, tapering)
-    out = warped.copy()
-    droop = (e * 46.0 * (0.4 + 0.6 * SAG)).astype(np.float32)
-    for s in range(2, int(droop.max()) + 1, 2):
-        keep = np.clip(1.0 - s / np.maximum(droop, 1e-3), 0, 1).astype(np.float32) ** 0.8
-        sh = np.zeros_like(warped)
-        sh[s:] = warped[: H - s]
-        np.maximum(out, sh * keep[None, :, None], out=out)
-    # 3) drips: narrow channels that run down from the glyphs, tapering, with a rounded tip
-    for d in DRIPS:
-        tt = max(0.0, (f - d["t0"]) / (MELT_F1 - d["t0"]))
-        Lk = (tt ** 2) * d["len"]
-        if Lk < 4:
-            continue
-        x0 = max(0, int(d["x"] - 3 * d["w"]))
-        x1 = min(W, int(d["x"] + 3 * d["w"]) + 1)
-        prof = np.exp(-0.5 * ((np.arange(x0, x1) - d["x"]) / d["w"]) ** 2).astype(np.float32)
-        sub = out[:, x0:x1].copy()
-        acc = sub.copy()
-        for s in range(2, int(Lk) + 1, 2):
-            if s >= H:
+# --------------------------------------------------------------------------- the AI screen (background + interface)
+YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
+_dx = (XX - W * 0.47) / (W * 0.60)
+_dy = (YY - H * 0.46) / (H * 0.74)
+R_GLASS = np.clip(np.hypot(_dx, _dy) / 1.28, 0, 1) ** 1.15
+_grid = np.zeros((H, W), np.float32)
+_grid[:, (np.arange(W) % 64) < 2] = 1
+_grid[(np.arange(H) % 64) < 2, :] = 1
+GRID = gaussian_filter(_grid, 0.7)
+_edge = np.zeros((H, W), np.float32)
+_e = 10
+_edge[_e:_e + 3, _e:W - _e] = 1
+_edge[H - _e - 3:H - _e, _e:W - _e] = 1
+_edge[_e:H - _e, _e:_e + 3] = 1
+_edge[_e:H - _e, W - _e - 3:W - _e] = 1
+EDGE = np.clip(_edge + gaussian_filter(_edge, 9) * 6.0, 0, 1.6)
+C_CENTRE = np.array([0.22, 0.54, 0.80], np.float32)
+C_EDGE = np.array([0.020, 0.060, 0.170], np.float32)
+
+
+def rr_mask(box, radius):
+    im = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(im).rounded_rectangle(box, radius, fill=255)
+    return np.asarray(im).astype(np.float32) / 255
+
+
+CODE_MASK = gaussian_filter(rr_mask(CODE_PANEL, 26), 0.8)
+_cp_edge = rr_mask(CODE_PANEL, 26) - rr_mask((CODE_PANEL[0] + 2, CODE_PANEL[1] + 2, CODE_PANEL[2] - 2, CODE_PANEL[3] - 2), 24)
+
+
+def glass_bg(f):
+    """The glass: deep navy edges → blue-cyan centre, grid + soft scanlines, a slow shimmer, cyan edge light."""
+    k = f - BOARD_F0
+    t = R_GLASS[..., None]
+    col = C_CENTRE * (1 - t) + C_EDGE * t
+    col = col * (1 + 0.035 * math.sin(2 * math.pi * k / 75))  # slow breathing of the inner glow
+    col = col + GRID[..., None] * np.array([0.045, 0.10, 0.15], np.float32) * (1 - 0.55 * t)
+    scan = 1 - 0.03 * (0.5 + 0.5 * np.sin(2 * math.pi * (YY + 0.7 * k) / 12.0))
+    col = col * scan[..., None]
+    s = XX * 0.82 + YY * 0.57
+    c = -450 + (k * 15.0) % 3300  # the shimmer crosses the glass in ≈ 7 s
+    band = np.exp(-0.5 * ((s - c) / 130.0) ** 2)
+    col = col + band[..., None] * np.array([0.09, 0.15, 0.19], np.float32)
+    col = col + EDGE[..., None] * CYANf * 0.55
+    return col
+
+
+def frost(col, mask, strength):
+    """Frosted glass panel: blurred, darkened, cool tint, light rim."""
+    sm = np.stack([gaussian_filter(col[..., i], 22) for i in range(3)], -1)
+    fr = sm * 0.48 + np.array([0.020, 0.050, 0.120], np.float32)
+    m = (mask * strength)[..., None]
+    return col * (1 - m) + fr * m
+
+
+def draw_ai_interface(f, appear):
+    """RGBA (premultiplied float) of the AI interface in the right column; drawn shapes only + the two chips."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    k = f - BOARD_F0
+    if appear <= 0:
+        return np.zeros((H, W, 4), np.float32)
+    d = ImageDraw.Draw(im, "RGBA")
+
+    def A(x, stagger=0.0):
+        return int(255 * x * clamp01((appear - stagger) / (1 - stagger + 1e-6)))
+
+    # orb (top right): pulsing core + an expanding ring every 1.2 s
+    ox, oy, orr = 1790, 136, 40
+    ph = (k % 36) / 36.0
+    pulse = 0.5 + 0.5 * math.sin(2 * math.pi * k / 36)
+    rr = orr * (1 + 0.08 * pulse)
+    for j in range(14, 0, -1):
+        q = j / 14
+        rad = rr * (0.25 + 1.6 * q)
+        c = lerp(WHITE, CYAN, min(1, q * 1.4))
+        d.ellipse((ox - rad, oy - rad, ox + rad, oy + rad), fill=c + (A((1 - q) ** 1.6 * (0.55 + 0.35 * pulse)),))
+    ring = orr * (1.1 + 1.5 * ph)
+    d.ellipse((ox - ring, oy - ring, ox + ring, oy + ring), outline=CYAN + (A(0.7 * (1 - ph) ** 1.5),), width=3)
+    d.ellipse((ox - orr * 1.05, oy - orr * 1.05, ox + orr * 1.05, oy + orr * 1.05), outline=CYAN + (A(0.65),), width=2)
+
+    # neural-network graph: 4 layers, the signal runs left → right and lights the edges it passes
+    layers = [(1400, (300, 380, 460, 540)), (1530, (260, 340, 420, 500, 580)), (1660, (300, 380, 460, 540)), (1790, (380, 460))]
+    front = ((k * 0.045) % 1.5) - 0.2  # 0 … 1 across the layers, ≈ 1.1 s per pass
+    er = random.Random(1000 + int(k * 0.045 / 1.5))
+    lit_edges = []
+    for li in range(3):
+        xa, ya = layers[li]
+        xb, yb = layers[li + 1]
+        for y1 in ya:
+            for y2 in yb:
+                lit = er.random() < 0.45
+                xm = (li + 0.5) / 3
+                g = math.exp(-((xm - front) / 0.12) ** 2) if lit else 0.0
+                d.line((xa, y1, xb, y2), fill=CYAN + (A(0.22, 0.3),), width=2)
+                if g > 0.02:
+                    lit_edges.append((xa, y1, xb, y2, g))
+    for xa, y1, xb, y2, g in lit_edges:
+        d.line((xa, y1, xb, y2), fill=lerp(CYAN, GOLD, 0.5) + (A(min(1, g)),), width=3)
+    for li, (x, ys) in enumerate(layers):
+        g = math.exp(-((li / 3 - front) / 0.1) ** 2)
+        for y in ys:
+            d.ellipse((x - 11, y - 11, x + 11, y + 11), fill=lerp((16, 40, 84), CYAN, g) + (A(1.0, 0.4),),
+                      outline=CYAN + (A(0.9, 0.4),), width=3)
+
+    # waveform ("listening/thinking") + three thinking dots
+    pts = []
+    env = 0.55 + 0.45 * math.sin(2 * math.pi * k / 50)
+    for x in range(1380, 1872, 4):
+        u = (x - 1380) / 492
+        taper = math.sin(math.pi * u)
+        y = 668 + taper * env * (22 * math.sin(u * 19 + k * 0.42) + 11 * math.sin(u * 41 - k * 0.27) + 6 * math.sin(u * 73 + k * 0.9))
+        pts.append((x, y))
+    d.line(pts, fill=CYAN + (A(0.95, 0.5),), width=4, joint="curve")
+    for j in range(3):
+        g = 0.35 + 0.65 * max(0.0, math.sin(2 * math.pi * (k / 24 - j * 0.18))) ** 2
+        x = 1588 + j * 40
+        d.ellipse((x - 9, 742 - 9, x + 9, 742 + 9), fill=lerp(MUTED, WHITE, g) + (A(1.0, 0.55),))
+
+    # status chips (user 2026-12-10): "AI" (gold) and "Python" (cyan)
+    fc = font(FONT_MONO_B, 36)
+    x = 1392
+    for txt, colr in zip(CHIPS, (GOLD, CYAN)):
+        tw = fc.getlength(txt)
+        box = (x, 812, x + tw + 74, 868)
+        d.rounded_rectangle(box, 28, fill=(14, 32, 70, A(0.85, 0.6)), outline=colr + (A(1.0, 0.6),), width=3)
+        dot = 0.5 + 0.5 * math.sin(2 * math.pi * k / 30 + (0 if txt == "AI" else 1.7))
+        d.ellipse((x + 20, 832, x + 36, 848), fill=lerp(colr, WHITE, 0.3 * dot) + (A(0.6 + 0.4 * dot, 0.6),))
+        d.text((x + 48, 818), txt, font=fc, fill=colr + (A(1.0, 0.6),))
+        x = box[2] + 22
+
+    # three abstract confidence bars (no words)
+    for j, (base, sp) in enumerate(((0.82, 0.9), (0.64, 1.3), (0.9, 0.7))):
+        y = 912 + j * 30
+        fill = base * (0.9 + 0.1 * math.sin(k * 0.08 * sp + j))
+        d.rounded_rectangle((1392, y, 1860, y + 10), 5, fill=(30, 56, 104, A(0.9, 0.7)))
+        d.rounded_rectangle((1392, y, 1392 + 468 * fill * clamp01((appear - 0.7) / 0.3), y + 10), 5,
+                            fill=(GOLD if j == 1 else CYAN) + (A(0.95, 0.7),))
+    a = np.asarray(im).astype(np.float32) / 255
+    return np.concatenate([a[..., :3] * a[..., 3:4], a[..., 3:4]], -1)
+
+
+
+# --------------------------------------------------------------------------- the melt plan (revision v3, 2026-12-10): shared with scene_07_it.py
+# The code skin itself melts in 3D (a dense mesh in front of the glass, deformed per frame and baked to a point cache
+# by the .blend build): soften → slump and slide (folds, a rolling bulge at the lower edge) → overflow: a few THICK
+# ropes from the bulge, heavy blobs, some of the mass sliding down the wall, a thick creamy puddle on the floor.
+# x = metres from the board's left edge; frames are film frames.
+ROPES = [dict(x=0.42, t0=1536, blobs=2, w=0.050), dict(x=0.94, t0=1540, blobs=1, w=0.044),
+         dict(x=1.42, t0=1534, blobs=2, w=0.056), dict(x=1.93, t0=1542, blobs=1, w=0.046)]
+WALL_SLIDES = [dict(x=0.68, t0=1539, w=0.075), dict(x=1.68, t0=1544, w=0.065)]
+
+
+def puddle_fragments():
+    """Still-readable melted code fragments for the puddle tops (floor texture, 2048×512 over 3.3 m × 0.8 m from
+    0.1 m left of the board; image top = the wall side). v3 fix (user 2026-12-10): the fragments face the camera — they are
+    drawn upright in screen space at the camera of frame 1561 (blender/cache/s07/board/cam_puddle.json, exported from the
+    built scene) and back-projected onto the pool tops, so from the lens they read like flat upright type, not smeared."""
+    import json
+    w, h = 2048, 512
+    X0F, Y0F = 2.95 - 0.1, 8.96 - 0.8  # floor origin of the texture (bx0 − 0.1, WALL_Y − 0.8)
+    cam = json.loads((ROOT / "blender/cache/s07/board/cam_puddle.json").read_text())
+    M = np.array(cam["mw"])
+    Minv = np.linalg.inv(M)
+    RW, RH = cam["res"]
+    fpx = cam["lens"] / cam["sw"] * RW
+    ZTOP = 0.03  # top of the pool (m)
+
+    def proj(xw, yw):
+        pc = Minv @ np.stack([xw, yw, np.full_like(xw, ZTOP), np.ones_like(xw)])
+        return RW / 2 + pc[0] / -pc[2] * fpx, RH / 2 - pc[1] / -pc[2] * fpx
+
+    screen = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
+    pools = [(3.379, 8.801, "AI", GOLD), (4.37, 8.805, "fan", WHITE), (3.894, 8.80, "Web", CYAN), (4.87, 8.799, "✓", CYAN)]
+    r = random.Random(4242)
+    for (px, py, txt, colr) in pools:
+        cx, cy = proj(np.array([px]), np.array([py - 0.03]))
+        lx, _ = proj(np.array([px - 0.13]), np.array([py - 0.02]))
+        rx, _ = proj(np.array([px + 0.13]), np.array([py - 0.02]))
+        width = float(rx[0] - lx[0]) * 0.92  # the fragment spans ≤ 24 cm of the pool …
+        _, ty = proj(np.array([px]), np.array([py - 0.13]))
+        _, by = proj(np.array([px]), np.array([py + 0.07]))
+        height = abs(float(ty[0] - by[0]))  # … and ≤ 20 cm of its depth (seen from the lens)
+        size = 8
+        while size < 200:
+            bb_ = font(FONT_MONO_B, size + 1).getbbox(txt)
+            if bb_[2] - bb_[0] > width or bb_[3] - bb_[1] > height:
                 break
-            u = s / Lk
-            keep = (0.55 + 0.45 * (1 - u)) * prof  # the trail narrows toward its tip (after the threshold)
-            sh = np.zeros_like(sub)
-            sh[s:] = sub[: H - s]
-            np.maximum(acc, sh * keep[None, :, None], out=acc)
-        out[:, x0:x1] = acc
-    # 4) goo: soften + threshold → rounded, liquid edges (thresholds centred, so strokes keep their width)
-    sig = 0.9 + 2.6 * m
-    a = gaussian_filter(out[..., 3], sig)
-    rgb = np.stack([gaussian_filter(out[..., i], sig) for i in range(3)], -1)
-    A = np.clip((a - 0.36) / 0.2, 0, 1)
-    A = A * A * (3 - 2 * A)
-    col = rgb / np.maximum(a[..., None], 1e-4)
-    # glossy highlight from the blurred alpha gradient (light from top-left), keeps the syntax colours
-    gy, gx = np.gradient(gaussian_filter(a, sig + 1.0))
-    hl = np.clip(-(gy * 0.9 + gx * 0.4) * 9.0, 0, 1) ** 1.6 * min(1.0, m * 3)
-    shade = np.clip((gy * 0.9 + gx * 0.4) * 5.0, 0, 1) * 0.35  # darker lower rims: thickness
-    col = col * (1 - shade[..., None]) + hl[..., None] * 0.8
-    res = np.concatenate([np.clip(col, 0, 1) * A[..., None], A[..., None]], -1)
-    blend = min(1.0, m * 8)  # first frames: cross-fade from the crisp text into the liquid
-    return src * (1 - blend) + res * blend
+            size += 1
+        fnt = font(FONT_MONO_B, size)
+        bb = fnt.getbbox(txt)
+        layer = Image.new("RGBA", (bb[2] + 16, bb[3] + 16), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((8, 8), txt, font=fnt, fill=colr + (250,))
+        arr = np.asarray(layer).astype(np.float32)
+        hh, ww = arr.shape[:2]
+        yy_, xx_ = np.mgrid[0:hh, 0:ww].astype(np.float32)
+        sag = 0.06 * hh * np.sin(xx_ / (0.35 * hh) + r.uniform(0, 6)) * (yy_ / hh) ** 2  # melted: lower parts sag a little
+        arr = np.stack([map_coordinates(arr[..., i], [yy_ - sag, xx_], order=1) for i in range(4)], -1)
+        layer = Image.fromarray(arr.clip(0, 255).astype(np.uint8), "RGBA").rotate(r.uniform(-5, 5), resample=Image.BICUBIC, expand=True)
+        screen.alpha_composite(layer, (int(cx[0] - layer.width / 2), int(cy[0] - layer.height / 2)))
+    sc = np.asarray(screen).astype(np.float32)
+    # back-project: every floor texel looks up the screen image where the camera sees it
+    jj, ii = np.mgrid[0:h, 0:w].astype(np.float64)
+    xw = X0F + (ii + 0.5) / w * 3.3
+    yw = Y0F + 0.8 - (jj + 0.5) / h * 0.8
+    sx, sy = proj(xw.ravel(), yw.ravel())
+    out = np.stack([map_coordinates(sc[..., c], [sy - 0.5, sx - 0.5], order=1, cval=0) for c in range(4)], -1).reshape(h, w, 4)
+    out[..., 3] = gaussian_filter(out[..., 3], 0.6)
+    Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA").save(OUT / "puddle_fragments.png")
 
 
-def board_sequence():
-    global DRIPS
-    final_txt = text_layer(TYPE_F1 + 20, cursor=False)
-    bg_full, out_txt = output_panel(OUT_F1 + 10)
-    final_txt.alpha_composite(out_txt)
-    ink = _ink_columns(final_txt)
-    # drips: where there is ink, seeded; start staggered, lengths reach past the lower edge
-    cand = [x for x in range(140, W - 200, 7) if ink[x] > 255 * 30]
-    _r.shuffle(cand)
-    picked = []
-    for x in cand:
-        if all(abs(x - p) > 70 for p in picked):
-            picked.append(x)
-        if len(picked) >= 14:
-            break
-    DRIPS = [dict(x=float(x), w=_r.uniform(5, 11), t0=MELT_F0 + _r.uniform(0, 22), len=_r.uniform(700, 1300)) for x in sorted(picked)]
-    drops = []
-    prev_bottom = {}
-    for f in range(BOARD_F0, MELT_F1 + 1):
-        appear = ss((f - BOARD_F0) / 6)
-        base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        draw_editor(ImageDraw.Draw(base), appear)
-        bg, otx = output_panel(f)
-        if f >= MELT_F0:  # the output panel background fades as its text drains away
-            bg = Image.fromarray((np.asarray(bg).astype(np.float32) * (1 - 0.6 * ss((f - MELT_F0) / 40))).astype(np.uint8), "RGBA")
-        base.alpha_composite(bg)
-        txt = text_layer(f, cursor=f < MELT_F0)
-        txt.alpha_composite(otx)
-        a = np.asarray(txt).astype(np.float32) / 255
-        pm = np.concatenate([a[..., :3] * a[..., 3:4], a[..., 3:4]], -1)
-        pm = melt(pm, f)
-        if f >= MELT_F0:  # which drip tips crossed the lower edge this frame → 3D drops in the .blend
-            for k, d in enumerate(DRIPS):
-                xs = slice(int(d["x"] - d["w"]), int(d["x"] + d["w"]) + 1)
-                bottom = pm[H - 3, xs, 3].max()
-                was = prev_bottom.get(k, 0.0)
-                if bottom > 0.35 and was <= 0.35:
-                    c = pm[H - 3, xs, :3].sum(0) / max(1e-4, pm[H - 3, xs, 3].sum())
-                    drops.append(dict(frame=f, u=d["x"] / W, rgb=[round(float(v), 3) for v in np.clip(c, 0, 1)]))
-                prev_bottom[k] = bottom
-        top = Image.fromarray((np.clip(np.concatenate([pm[..., :3] / np.maximum(pm[..., 3:4], 1e-4), pm[..., 3:4]], -1), 0, 1) * 255)
-                              .astype(np.uint8), "RGBA")
-        base.alpha_composite(top)
-        base.save(SEQ / f"{f:04d}.png", compress_level=3)
+def circuit_traces():
+    """Thin PCB-style traces for the acoustic panels of the front wall (9 m × 3.2 m → 4096 × 1456, L = trace).
+    Orthogonal runs with 45° bends, pads and vias; kept off the board, its halo, the posters and the clock."""
+    w, h = 4096, 1456
+    ppm = w / 9.0
+    im = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(im)
+    r = random.Random(2026)
+    keep_out = [(2.55, 0.75, 6.45, 3.0), (6.75, 1.2, 8.7, 2.3), (1.2, 2.05, 1.75, 2.55), (6.7, 2.25, 7.7, 2.85)]  # m: board+halo, posters, clock, sign
+
+    def free(xm, zm):
+        return 0.1 < xm < 8.9 and 0.2 < zm < 3.0 and not any(a <= xm <= c and b <= zm <= e for a, b, c, e in keep_out)
+
+    def P(xm, zm):
+        return (xm * ppm, h - zm * ppm)
+
+    # parallel "bus" runs (2–4 traces, 3 cm apart), orthogonal with 45° chamfered corners, pads at both ends
+    TURN = {(1, 0): (0, 1), (0, 1): (1, 0), (-1, 0): (0, -1), (0, -1): (-1, 0)}  # chamfer direction keeps the offsets parallel
+    regions = [(0.2, 0.3, 2.4, 1.95, 9), (6.6, 0.3, 8.8, 1.1, 5), (0.2, 2.62, 2.4, 2.95, 2), (6.5, 2.92, 8.8, 2.98, 0)]
+    for (xa, za, xb, zb, nb_) in regions:
+        made, tries = 0, 0
+        while made < nb_ and tries < 400:
+            tries += 1
+            x, z = r.uniform(xa, xb), r.uniform(za, zb)
+            dirn = r.choice([(1, 0), (0, 1), (-1, 0), (0, -1)])
+            pts = [(x, z)]
+            for seg in range(r.randint(2, 4)):
+                ln = r.uniform(0.18, 0.55)
+                x, z = x + dirn[0] * ln, z + dirn[1] * ln
+                pts.append((x, z))
+                if seg < 3 and r.random() < 0.7:
+                    d2 = TURN[dirn] if r.random() < 0.5 else tuple(-v for v in TURN[tuple(-v for v in dirn)])
+                    c = 0.06
+                    x, z = x + (dirn[0] + d2[0]) * c, z + (dirn[1] + d2[1]) * c
+                    pts.append((x, z))
+                    dirn = d2
+            n_l, sp = r.randint(2, 4), 0.03
+            lines = [[(px + k * sp, pz - k * sp) for px, pz in pts] for k in range(n_l)]
+            ok = all(free(px + t * (qx - px), pz + t * (qz - pz)) and xa - 0.3 < px < xb + 0.3
+                     for ln_ in lines for (px, pz), (qx, qz) in zip(ln_, ln_[1:]) for t in (0, 0.25, 0.5, 0.75, 1))
+            if not ok:
+                continue
+            made += 1
+            for ln_ in lines:
+                d.line([P(*q) for q in ln_], fill=255, width=3, joint="curve")
+                for q in (ln_[0], ln_[-1]):
+                    cx, cy = P(*q)
+                    d.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), outline=255, width=3)
+    arr = gaussian_filter(np.asarray(im).astype(np.float32) / 255, 0.6)
+    Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), "L").save(OUT / "circuit_traces.png")
+
+
+# --------------------------------------------------------------------------- the board sequence
+def compose_board(f):
+    """The AI screen behind the code skin (1920 × 1080): glass, boot, interface. No code (that is the skin)."""
+    k = f - BOARD_F0
+    col = glass_bg(f)
+    rad = 1.9 * ss(k / 9.0)  # boot: the glow opens from the centre
+    boot = ssv(rad, rad - 0.35, np.hypot(_dx, _dy)) if rad < 1.9 else 1.0
+    col = col * (np.asarray(boot, np.float32)[..., None] if not np.isscalar(boot) else boot)
+    ui = draw_ai_interface(f, clamp01((k - 6) / 10.0))
+    ui_glow = np.stack([gaussian_filter(ui[..., i], 6) for i in range(3)], -1)
+    col = col * (1 - ui[..., 3:4]) + ui[..., :3] + ui_glow * 0.55
+    return np.clip(col, 0, 1)
+
+
+SKIN_F1 = MELT_F0  # the skin texture is frozen from here (the mesh carries the motion)
+
+
+def board_sequence(frames=None, skin=True):
+    SKIN.mkdir(parents=True, exist_ok=True)
+    m_per_px = BOARD_W_M / W
+    layout = dict(board_w_m=BOARD_W_M, board_h_m=BOARD_W_M * 9 / 16, board_z0_m=BOARD_Z0_M, lip_m=LIP_M,
+                  code_panel_m=[round(v * m_per_px, 4) for v in CODE_PANEL], out_panel_bottom_m=round(OUT_PANEL_BOTTOM * m_per_px, 4),
+                  skin_px=[SW, SH])
+    (SEQ / "melt.json").write_text(json.dumps(dict(
+        layout=layout, phases=dict(soften=[MELT_F0, SOFT_F1], slump=[SOFT_F1, SLUMP_F1], overflow=[SLUMP_F1, MELT_F1]),
+        ropes=ROPES, wall_slides=WALL_SLIDES), indent=1), encoding="utf-8")
+    (SEQ / "typing.json").write_text(json.dumps(dict(
+        first=BOARD_F0, last=SEQ_F1, skin_last=SKIN_F1, wake=BOARD_WAKE, type=[TYPE_F0, TYPE_F1], output=[OUT_F0, OUT_F1],
+        melt=[MELT_F0, MELT_F1], melt_phases=dict(soften=[MELT_F0, SOFT_F1], slump=[SOFT_F1, SLUMP_F1], overflow=[SLUMP_F1, MELT_F1]),
+        keys=[dict(frame=round(TIMES[i], 2), char=CODE[i]) for i in KEYS],
+        code=CODE, output_lines=OUTPUT, chips=list(CHIPS)), ensure_ascii=False, indent=1), encoding="utf-8")
+    puddle_fragments()
+    if skin:
+        save_rgba(skin_rgba(SKIN_F1, cursor=False, soft=True), SKIN / "skin_soft.png")
+    for f in (frames or range(BOARD_F0, SEQ_F1 + 1)):
+        col = compose_board(f)
+        Image.fromarray((col * 255 + 0.5).clip(0, 255).astype(np.uint8), "RGB").save(SEQ / f"{f:04d}.png", compress_level=3)
+        if skin and f <= SKIN_F1:
+            save_rgba(skin_rgba(f, cursor=f < MELT_F0), SKIN / f"{f:04d}.png")
         if f % 10 == 0:
             print("board", f, flush=True)
-    (SEQ / "drops.json").write_text(json.dumps(dict(drops=drops, drips=DRIPS), indent=1), encoding="utf-8")
-    (SEQ / "typing.json").write_text(json.dumps(dict(
-        first=BOARD_F0, last=MELT_F1, wake=BOARD_WAKE, type=[TYPE_F0, TYPE_F1], output=[OUT_F0, OUT_F1], melt=[MELT_F0, MELT_F1],
-        keys=[dict(frame=round(TIMES[i], 2), char=CODE[i]) for i in KEYS],
-        code=CODE, output_lines=OUTPUT), ensure_ascii=False, indent=1), encoding="utf-8")
-    print("drops", len(drops), [d["frame"] for d in drops])
 
 
 if __name__ == "__main__":
-    for k in range(4):
-        monitor_ui(k)
-    poster_python()
-    poster_web_ai()
-    puddle()
-    print("static done")
+    fr = None
+    if "--frames" in sys.argv:
+        spec = sys.argv[sys.argv.index("--frames") + 1]  # "A..B" or "A,B,C"
+        if ".." in spec:
+            a_, b_ = spec.split("..")
+            fr = list(range(int(a_), int(b_) + 1))
+        else:
+            fr = [int(v) for v in spec.split(",")]
+    if fr is None:
+        for k in range(4):
+            monitor_ui(k)
+        poster_python()
+        poster_web_ai()
+        board_halo()
+        circuit_traces()
+        print("static done")
     if "--static-only" not in sys.argv:
-        board_sequence()
+        board_sequence(fr)

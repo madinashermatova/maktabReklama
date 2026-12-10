@@ -128,11 +128,11 @@ Frames from the build (`renders/_s06/events.json`, written by `blender/scripts/s
 
 ## Scene 7 — IT & Programming Room (1350–1604)
 
-Frames from the build (`renders/_s07/events.json`, written by `blender/scripts/scene_07_it.py`; typing schedule from `tools/s07_textures.py` → `blender/cache/s07/board/typing.json`). User brief 2026-12-09. No voices, no TTS. Mix: clicks and plips crisp but never louder than the earlier scenes' SFX. Seeded small pitch/volume variation per click/plip (deterministic).
+Frames from the build (`renders/_s07/events.json`, written by `blender/scripts/scene_07_it.py`; typing schedule from `tools/s07_textures.py` → `blender/cache/s07/board/typing.json`). User brief 2026-12-09; **revision 2026-12-10**: iris 1350–1362; **revision v3 (2026-12-10)**: the code layer melts like softened butter, 1506–1563 (4 frames from the hold; overlaps the whip-pan start by 3 frames) — soften / slump / overflow cues below replace the v2 drip/plop cues. No voices, no TTS. Mix: clicks and plips crisp but never louder than the earlier scenes' SFX. Seeded small pitch/volume variation per click/plip (deterministic).
 
 | Id | Frame(s) | Event (picture) | Sound |
 |---|---|---|---|
-| s07_portal_tail | 1350 → 1368 | iris opens from the scene-6 vortex darkness onto the dark room | tail of the scene-6 dive whoosh fading into a low room tone |
+| s07_portal_tail | 1350 → 1362 | iris opens from the scene-6 vortex darkness onto the dark room | tail of the scene-6 dive whoosh fading into a low room tone |
 | s07_flicker_buzz | 1372, 1381, 1402 (+ low buzz between, 1368–1409) | ceiling tiles flicker in bursts (faulty driver) | electrical buzz / crackle on every burst; faint buzz in between |
 | s07_spark | 1392 | one downlight sparks, sparks fall | sharp "tzz" + tiny crackle |
 | s07_clunk | **1410** (frame-accurate) | heavy relay → power-up | heavy relay CLUNK |
@@ -143,9 +143,14 @@ Frames from the build (`renders/_s07/events.json`, written by `blender/scripts/s
 | s07_keys | 1454×3, 1455×3, 1456×3, 1457×3, 1458×3, 1459×3, 1460×3, 1461×3, 1463×3, 1464×3, 1465×3, 1466×3, 1467×3, 1468×3, 1469×3, 1470×3, 1471×3, 1472×2, 1473×3, 1475×2, 1476×3, 1477×3, 1478×2, 1479×3, 1480×3, 1481×2, 1482×2, 1483×3, 1484×3, 1485×2, 1486×3, 1487×3, 1488×3, 1489×3, 1490×2, 1491×3 | every typed character appears (101 keystrokes, 1454–1492) | mechanical keyboard click per character (×2 / ×3 = that many characters appear in that frame: spread the clicks ≈ 11 ms apart inside the frame) |
 | s07_enter | 1462, 1474, 1474, 1481 | line breaks (two at 1474: the empty line) | soft "enter" thock |
 | s07_ting | 1502 | output panel in place (slides up 1495–1502) | gentle success "ting" |
-| s07_melt | 1512 → 1560 | the code softens, sags and drips | low stretchy "melt" swell |
-| s07_plips | 1541 (×0.8), 1546 (×0.96), 1547 (×1.12), 1549 (×0.84), 1552 (×1.0), 1552 (×1.16), 1552 (×0.88), 1553 (×1.04), 1556 (×1.2), 1559 (×0.92), 1559 (×1.08), 1564 (×0.8), 1567 (×0.96) | each 3D drop hits the floor (pitch factor in brackets) | glossy liquid "plip", varied pitch |
-| s07_splash | 1541 | the puddle forms and spreads | soft liquid splash, small ripples |
+| s07_melt | 1506 → 1563 | the code layer melts like a thick layer of softened butter: soften 1506–1516 (glyphs swell, creamy sheen), slump 1516–1550, overflow 1550–1563 | low, slow, creamy "melt" swell (butter/wax, never watery); thickens with the slump |
+| s07_slump | 1516 → 1550 | the layer slides down the board, top first, piling into folds | soft dense sliding / smearing, rising |
+| s07_bulge_roll | 1522 → 1554 | a thick rounded bulge rolls along the board's lower edge | slow heavy squelch roll |
+| s07_ropes | 1534 → 1550, 1536 → 1552, 1540 → 1556, 1542 → 1558, 1557 → 1570, 1559 → 1572 | thick ropes pour over the edge and stretch | viscous stretch (low, creamy) |
+| s07_wall_slide | 1539 → 1569, 1544 → 1574 | two masses slide down the wall, leaving a glossy trail | very soft wet creep |
+| s07_neck_snap | 1550, 1552, 1556, 1558, 1570, 1572 | a rope head necks and drops a heavy blob | soft thick "snap" |
+| s07_splat | 1556 (×0.93), 1558 (×0.90), 1562 (×0.83), 1564 (×0.85), 1576 (×1.03), 1578 (×1.00) | a heavy blob lands and flattens (no splash) | soft heavy "splat", low (pitch factor in brackets) |
+| s07_puddle | 1557 → 1604 | the thick creamy puddle spreads, code fragments surface | faint slow ooze under the whip / dive |
 | s07_whip | 1560 → 1578 | camera yaws left 38° | short whip-pan whoosh |
 | s07_dive | 1578 → 1604 | exponential dive into the left wall | rising whoosh |
 | s07_thump | 1598 | the lens meets the wall and passes through | muffled "thump" |
